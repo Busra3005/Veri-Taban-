@@ -1,2 +1,36 @@
 .env
 .vscode/
+
+# Java ve Maven
+**/target/
+*.class
+*.jar
+*.war
+
+# IDE ayarları
+.vscode/
+.idea/
+*.iml
+
+# Gizli bilgiler
+.env
+.env.*
+.otel-env
+application-local.properties
+application-secret.properties
+
+# Log dosyaları
+*.log
+
+# Arşiv dosyaları
+*.zip
+*.rar
+*.7z
+
+# İşletim sistemi
+.DS_Store
+Thumbs.db
+
+# Python
+__pycache__/
+*.pyc
