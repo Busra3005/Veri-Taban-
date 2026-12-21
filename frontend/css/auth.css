@@ -1,0 +1,398 @@
+/* MELİMARE HOTEL - Giriş ve kayıt sayfaları */
+
+body {
+    margin: 0;
+    background-color: var(--krem);
+}
+
+/* Genel sayfa düzeni */
+
+.auth-sayfa {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 100vh;
+}
+
+/* Sol taraftaki görsel */
+
+.auth-gorsel {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-image: url("../assets/images/hero.png");
+    background-size: cover;
+    background-position: center;
+    min-height: 100vh;
+}
+
+.kayit-gorsel {
+    background-image: url("../assets/images/otel.png");
+}
+
+.auth-karartma {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        160deg,
+        rgba(11, 26, 42, 0.75),
+        rgba(11, 26, 42, 0.45)
+    );
+}
+
+.auth-gorsel-icerik {
+    position: relative;
+    z-index: 1;
+    width: 80%;
+    max-width: 600px;
+    color: var(--beyaz);
+}
+
+.auth-gorsel-icerik .otel-logo {
+    display: inline-block;
+    color: var(--beyaz);
+    font-family: var(--baslik-font);
+    font-size: 32px;
+    letter-spacing: 5px;
+    text-decoration: none;
+    margin-bottom: 60px;
+    text-align: center;
+}
+
+.auth-gorsel-icerik .otel-logo span {
+    display: block;
+    color: var(--altin);
+    font-family: var(--metin-font);
+    font-size: 12px;
+    letter-spacing: 10px;
+    margin-top: 6px;
+}
+
+.auth-gorsel-icerik h1 {
+    font-family: var(--baslik-font);
+    font-size: clamp(38px, 4vw, 62px);
+    font-weight: 500;
+    line-height: 1.25;
+    color: var(--beyaz);
+    margin: 0 0 28px;
+}
+
+.auth-gorsel-icerik p {
+    color: #F0F0F0;
+    font-size: 16px;
+    line-height: 1.9;
+    max-width: 450px;
+}
+
+/* Sağ taraftaki form alanı */
+
+.auth-form-alani {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 50px 40px;
+    background-color: var(--krem);
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.auth-kutu {
+    width: 100%;
+    max-width: 450px;
+}
+
+.kayit-kutu {
+    max-width: 620px;
+}
+
+/* Ana sayfaya dönüş */
+
+.geri-link {
+    display: inline-block;
+    color: var(--gri);
+    text-decoration: none;
+    font-size: 14px;
+    margin-bottom: 40px;
+    transition: color 0.3s;
+}
+
+.geri-link:hover {
+    color: var(--lacivert);
+}
+
+/* Başlık alanı */
+
+.auth-baslik {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.auth-baslik h2 {
+    font-family: var(--baslik-font);
+    font-size: 42px;
+    font-weight: 500;
+    color: var(--lacivert);
+    margin: 0;
+}
+
+.auth-baslik .altin-cizgi {
+    width: 60px;
+    height: 2px;
+    background-color: var(--altin);
+    margin: 18px auto;
+}
+
+.auth-baslik p {
+    font-size: 14px;
+    color: var(--gri);
+    margin: 0;
+}
+
+/* Form düzeni */
+
+.form-satir {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.auth-kutu .form-grup {
+    margin-bottom: 22px;
+    min-width: 0;
+}
+
+.auth-kutu .form-grup label {
+    display: block;
+    color: var(--lacivert);
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 9px;
+}
+
+.auth-kutu .form-alani {
+    width: 100%;
+    height: 52px;
+    padding: 0 15px;
+    border: 1px solid #D8D8D8;
+    border-radius: 7px;
+    background-color: var(--beyaz);
+    font-family: var(--metin-font);
+    font-size: 14px;
+    color: var(--antrasit);
+    box-sizing: border-box;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.auth-kutu .form-alani::placeholder {
+    color: #858585;
+    font-size: 13px;
+}
+
+.auth-kutu .form-alani:focus {
+    outline: none;
+    border-color: var(--altin);
+    box-shadow: 0 0 0 3px rgba(197, 160, 89, 0.18);
+}
+
+/* Şifre gösterme alanı */
+
+.sifre-alani {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.sifre-alani .form-alani {
+    padding-right: 78px;
+}
+
+.sifre-goster {
+    position: absolute;
+    right: 14px;
+    background: transparent;
+    border: none;
+    color: #876426;
+    font-family: var(--metin-font);
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    padding: 5px;
+    transition: color 0.3s;
+}
+
+.sifre-goster:hover {
+    color: var(--lacivert);
+}
+
+/* Giriş ve kayıt butonları */
+
+.auth-buton {
+    width: 100%;
+    height: 54px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 7px;
+    background-color: var(--lacivert);
+    color: var(--beyaz);
+    font-family: var(--metin-font);
+    font-weight: 500;
+    font-size: 15px;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.3s;
+}
+
+.auth-buton:hover {
+    background-color: #1C3956;
+    transform: translateY(-2px);
+}
+
+.auth-buton:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Zorunlu alan açıklaması */
+
+.zorunlu-bilgi {
+    font-size: 12px;
+    color: var(--gri);
+    margin: 0 0 16px;
+}
+
+/* Hata ve başarı mesajları */
+
+#girisMesaji:empty,
+#kayitMesaji:empty {
+    display: none;
+}
+
+.auth-kutu .mesaj {
+    padding: 14px;
+    margin-bottom: 15px;
+    border-radius: 6px;
+    font-size: 14px;
+    text-align: center;
+}
+
+.auth-kutu .mesaj-hata {
+    background-color: #FDECEC;
+    color: var(--kirmizi);
+    border: 1px solid #F5C5C5;
+}
+
+.auth-kutu .mesaj-basarili {
+    background-color: #E8F6EE;
+    color: var(--yesil);
+    border: 1px solid #B8E3CA;
+}
+
+/* Form altındaki bağlantılar */
+
+.auth-alt {
+    margin-top: 28px;
+    text-align: center;
+}
+
+.auth-alt p {
+    color: var(--gri);
+    font-size: 14px;
+}
+
+.auth-alt a {
+    color: #876426;
+    font-weight: 600;
+    text-decoration: none;
+    margin-left: 4px;
+}
+
+.auth-alt a:hover {
+    text-decoration: underline;
+}
+
+/* Telif bilgisi */
+
+.auth-telif {
+    text-align: center;
+    margin-top: 45px;
+    font-size: 12px;
+    color: var(--gri);
+    letter-spacing: 1px;
+}
+
+/* Tablet uyumluluğu */
+
+@media (max-width: 1100px) {
+
+    .auth-sayfa {
+        grid-template-columns: 40% 60%;
+    }
+
+    .auth-form-alani {
+        padding: 40px 30px;
+    }
+
+    .auth-gorsel-icerik h1 {
+        font-size: 40px;
+    }
+
+    .auth-gorsel-icerik .otel-logo {
+        font-size: 25px;
+    }
+}
+
+/* Telefon uyumluluğu */
+
+@media (max-width: 768px) {
+
+    .auth-sayfa {
+        grid-template-columns: 1fr;
+    }
+
+    .auth-gorsel {
+        min-height: 280px;
+        padding: 40px 0;
+    }
+
+    .auth-gorsel-icerik {
+        text-align: center;
+        width: 90%;
+    }
+
+    .auth-gorsel-icerik .otel-logo {
+        margin-bottom: 20px;
+        font-size: 24px;
+    }
+
+    .auth-gorsel-icerik h1 {
+        font-size: 30px;
+        margin-bottom: 15px;
+    }
+
+    .auth-gorsel-icerik p {
+        font-size: 13px;
+        margin: 0 auto;
+    }
+
+    .auth-form-alani {
+        padding: 35px 24px;
+    }
+
+    .form-satir {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .auth-baslik h2 {
+        font-size: 34px;
+    }
+
+    .geri-link {
+        margin-bottom: 28px;
+    }
+
+    .auth-telif {
+        margin-top: 30px;
+    }
+}

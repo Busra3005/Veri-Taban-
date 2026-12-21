@@ -1,0 +1,653 @@
+/* MELİMARE HOTEL - Ana sayfa tasarımı */
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    margin: 0;
+    background-color: var(--krem);
+}
+
+/* Üst menü */
+
+.ust-menu {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background-color: var(--lacivert);
+    padding: 20px 0;
+}
+
+.menu-icerik {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.otel-logo {
+    font-family: var(--baslik-font);
+    font-size: 26px;
+    color: var(--beyaz);
+    text-decoration: none;
+    letter-spacing: 3px;
+    white-space: nowrap;
+}
+
+.otel-logo span {
+    color: var(--altin);
+}
+
+.menu-linkleri {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.menu-linkleri a {
+    color: var(--beyaz);
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.3s;
+}
+
+.menu-linkleri a:hover {
+    color: var(--altin);
+}
+
+/* Ana kapak görseli */
+
+.hero {
+    position: relative;
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+    background-image: url("../assets/images/hero.png");
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+.hero-karartma {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        rgba(10, 25, 42, 0.75) 0%,
+        rgba(10, 25, 42, 0.40) 48%,
+        rgba(10, 25, 42, 0.08) 100%
+    );
+}
+
+.hero-icerik {
+    position: relative;
+    z-index: 1;
+    color: var(--beyaz);
+    padding: 100px 0 150px;
+}
+
+.hero-ust-yazi {
+    color: #E5C58C;
+    font-size: 15px;
+    letter-spacing: 7px;
+    font-weight: 500;
+    margin-bottom: 22px;
+}
+
+.hero h1 {
+    font-family: var(--baslik-font);
+    font-size: clamp(42px, 5.5vw, 80px);
+    line-height: 1.15;
+    font-weight: 500;
+    color: var(--beyaz);
+    margin: 0 0 25px;
+}
+
+.hero-aciklama {
+    max-width: 490px;
+    font-size: 17px;
+    line-height: 1.9;
+    color: #F1F1F1;
+    margin-bottom: 35px;
+}
+
+.hero .buton {
+    display: inline-block;
+    padding: 16px 32px;
+    text-decoration: none;
+    letter-spacing: 0.5px;
+}
+
+/* Rezervasyon arama alanı */
+
+.rezervasyon-alani {
+    position: relative;
+    z-index: 2;
+    margin-top: -65px;
+}
+
+.arama-formu {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr) 1fr;
+    gap: 25px;
+    align-items: end;
+    background-color: var(--beyaz);
+    padding: 35px;
+    border-radius: 12px;
+    box-shadow: 0 12px 40px rgba(16, 36, 58, 0.14);
+    border-top: 3px solid var(--altin);
+}
+
+.arama-formu .form-grup {
+    margin: 0;
+    min-width: 0;
+}
+
+.arama-formu label {
+    display: block;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--lacivert);
+    margin-bottom: 10px;
+}
+
+.arama-formu .form-alani {
+    width: 100%;
+    height: 50px;
+    padding: 0 12px;
+    border: 1px solid var(--acik-gri);
+    border-radius: 6px;
+    background-color: #FCFCFC;
+    font-family: var(--metin-font);
+    box-sizing: border-box;
+}
+
+.arama-formu .form-alani:focus {
+    outline: 2px solid var(--altin);
+    outline-offset: 2px;
+}
+
+.arama-formu .buton {
+    height: 50px;
+    width: 100%;
+}
+
+#aramaMesaji {
+    text-align: center;
+    margin-top: 12px;
+}
+
+/* Ortak bölüm düzeni */
+
+.bolum {
+    padding: 90px 0;
+}
+
+.bolum-baslik {
+    text-align: center;
+    color: var(--lacivert);
+    font-family: var(--baslik-font);
+    font-size: 44px;
+    font-weight: 500;
+    margin-bottom: 15px;
+}
+
+.altin-cizgi {
+    width: 65px;
+    height: 2px;
+    background-color: var(--altin);
+    margin: 18px auto;
+}
+
+.bolum-aciklama {
+    text-align: center;
+    color: var(--gri);
+    font-size: 16px;
+    margin-bottom: 45px;
+}
+
+/* Oda kartları */
+
+.oda-kartlari {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+}
+
+.oda-karti {
+    background-color: var(--beyaz);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.07);
+    transition: transform 0.35s, box-shadow 0.35s;
+    display: flex;
+    flex-direction: column;
+}
+
+.oda-karti:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.14);
+}
+
+.oda-karti img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    display: block;
+}
+
+.oda-bilgi {
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    flex: 1;
+}
+
+.oda-bilgi h3 {
+    font-family: var(--baslik-font);
+    color: var(--lacivert);
+    font-size: 28px;
+    font-weight: 500;
+    margin: 0 0 12px;
+}
+
+.oda-bilgi p {
+    color: var(--gri);
+    font-size: 14px;
+    line-height: 1.8;
+    margin: 0 0 15px;
+}
+
+.oda-bilgi p:first-of-type {
+    color: #866426;
+    font-weight: 500;
+}
+
+.oda-bilgi .buton {
+    margin-top: auto;
+    width: 100%;
+}
+
+/* Hizmetler */
+
+.hizmetler-bolumu {
+    background-color: var(--lacivert);
+}
+
+.hizmetler-bolumu .bolum-baslik {
+    color: var(--beyaz);
+}
+
+.hizmetler-bolumu .bolum-aciklama {
+    color: #D2D8DF;
+}
+
+.hizmet-kartlari {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.hizmet-karti {
+    padding: 35px 15px;
+    text-align: center;
+    border: 1px solid rgba(197, 160, 89, 0.45);
+    border-radius: 8px;
+    background-color: rgba(255, 255, 255, 0.03);
+    transition: background-color 0.3s, transform 0.3s;
+}
+
+.hizmet-karti:hover {
+    background-color: rgba(197, 160, 89, 0.12);
+    transform: translateY(-5px);
+}
+
+.hizmet-karti h3 {
+    color: var(--beyaz);
+    font-size: 21px;
+    font-family: var(--baslik-font);
+    font-weight: 500;
+    margin: 0;
+}
+
+.hizmet-karti::before {
+    content: "✦";
+    display: block;
+    color: var(--altin);
+    font-size: 30px;
+    margin-bottom: 16px;
+}
+
+/* Hakkımızda */
+
+.hakkimizda-icerik {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 65px;
+}
+
+.hakkimizda-gorsel img {
+    width: 100%;
+    height: 420px;
+    object-fit: cover;
+    border-radius: 12px;
+    display: block;
+    box-shadow: 14px 14px 0 rgba(197, 160, 89, 0.35);
+}
+
+.hakkimizda-yazi h2 {
+    font-family: var(--baslik-font);
+    font-size: 44px;
+    font-weight: 500;
+    color: var(--lacivert);
+    margin: 0;
+}
+
+.hakkimizda-yazi .altin-cizgi {
+    margin: 22px 0;
+}
+
+.hakkimizda-yazi p {
+    color: var(--gri);
+    font-size: 16px;
+    line-height: 2;
+    margin-bottom: 18px;
+}
+
+/* Alt bilgi */
+
+.alt-bilgi {
+    background-color: #0B1A2A;
+    color: var(--beyaz);
+    padding: 55px 0;
+    text-align: center;
+    border-top: 2px solid var(--altin);
+}
+
+.alt-bilgi h2 {
+    color: var(--altin);
+    font-family: var(--baslik-font);
+    font-size: 28px;
+    letter-spacing: 5px;
+    margin-bottom: 20px;
+}
+
+.alt-bilgi p {
+    color: #D2D8DF;
+    font-size: 14px;
+    margin: 10px 0;
+}
+
+.alt-bilgi p:last-child {
+    margin-top: 30px;
+    font-size: 12px;
+    color: #AAB2BC;
+}
+
+/* Tablet uyumluluğu */
+
+@media (max-width: 1050px) {
+
+    .menu-icerik {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .menu-linkleri {
+        gap: 18px;
+    }
+
+    .arama-formu {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .oda-kartlari {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hizmet-kartlari {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hakkimizda-icerik {
+        gap: 35px;
+    }
+}
+
+/* Telefon uyumluluğu */
+
+@media (max-width: 768px) {
+
+    .ust-menu {
+        position: relative;
+        padding: 18px 0;
+    }
+
+    .menu-icerik {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .otel-logo {
+        font-size: 22px;
+    }
+
+    .menu-linkleri {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px 18px;
+    }
+
+    .menu-linkleri a {
+        font-size: 13px;
+    }
+
+    .hero {
+        min-height: 65vh;
+        background-position: 60% center;
+    }
+
+    .hero-icerik {
+        padding: 85px 0 120px;
+    }
+
+    .hero h1 {
+        font-size: 40px;
+    }
+
+    .hero-ust-yazi {
+        letter-spacing: 4px;
+        font-size: 13px;
+    }
+
+    .hero-aciklama {
+        font-size: 15px;
+    }
+
+    .rezervasyon-alani {
+        margin-top: -45px;
+    }
+
+    .arama-formu {
+        grid-template-columns: 1fr;
+        padding: 24px;
+        gap: 18px;
+    }
+
+    .bolum {
+        padding: 60px 0;
+    }
+
+    .bolum-baslik {
+        font-size: 34px;
+    }
+
+    .oda-kartlari {
+        grid-template-columns: 1fr;
+    }
+
+    .hizmet-kartlari {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .hizmet-karti h3 {
+        font-size: 17px;
+    }
+
+    .hakkimizda-icerik {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .hakkimizda-gorsel img {
+        height: 300px;
+    }
+
+    .hakkimizda-yazi h2 {
+        font-size: 34px;
+    }
+}
+
+/* Hareket efektlerini azaltma tercihi */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    .oda-karti,
+    .hizmet-karti {
+        transition: none;
+    }
+}
+
+
+/* Mobil hamburger menü */
+
+.mobil-menu-butonu {
+    display: none;
+}
+
+@media (max-width: 768px) {
+
+    .ust-menu {
+        padding: 16px 0;
+    }
+
+    .menu-icerik {
+        display: grid;
+        grid-template-columns: 1fr auto auto;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .otel-logo {
+        grid-column: 1;
+        grid-row: 1;
+        font-size: 20px;
+        letter-spacing: 2px;
+    }
+
+    .giris-alani {
+        grid-column: 2;
+        grid-row: 1;
+    }
+
+    .giris-alani .buton {
+        padding: 10px 14px;
+        font-size: 13px;
+        white-space: nowrap;
+    }
+
+    .mobil-menu-butonu {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 5px;
+        width: 44px;
+        height: 44px;
+        padding: 0;
+        background: transparent;
+        border: 1px solid var(--altin);
+        border-radius: 6px;
+        cursor: pointer;
+        grid-column: 3;
+        grid-row: 1;
+    }
+
+    .mobil-menu-butonu span {
+        width: 22px;
+        height: 2px;
+        background-color: var(--altin);
+        transition: transform 0.3s, opacity 0.3s;
+    }
+
+    .mobil-menu-butonu[aria-expanded="true"] span:first-child {
+        transform: translateY(7px) rotate(45deg);
+    }
+
+    .mobil-menu-butonu[aria-expanded="true"] span:nth-child(2) {
+        opacity: 0;
+    }
+
+    .mobil-menu-butonu[aria-expanded="true"] span:last-child {
+        transform: translateY(-7px) rotate(-45deg);
+    }
+
+    #anaMenu {
+        display: none;
+        grid-column: 1 / -1;
+        grid-row: 2;
+        width: 100%;
+        border-top: 1px solid rgba(197, 160, 89, 0.3);
+        padding-top: 12px;
+    }
+
+    #anaMenu.acik {
+        display: block;
+    }
+
+    .menu-linkleri {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+    }
+
+    .menu-linkleri a {
+        display: block;
+        text-align: center;
+        padding: 13px;
+        font-size: 14px;
+    }
+
+    .menu-linkleri a:hover {
+        color: var(--altin);
+    }
+}
+
+@media (max-width: 360px) {
+
+    .menu-icerik {
+        gap: 8px;
+    }
+
+    .otel-logo {
+        font-size: 17px;
+    }
+
+    .giris-alani .buton {
+        padding: 9px 10px;
+        font-size: 12px;
+    }
+}

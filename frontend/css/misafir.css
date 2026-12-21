@@ -1,0 +1,1437 @@
+/* MELİMARE HOTEL - Misafir Paneli */
+
+body {
+    margin: 0;
+    background-color: var(--krem);
+    color: var(--antrasit);
+}
+
+/* Üst menü */
+
+.ust-menu {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background-color: var(--lacivert);
+    padding: 20px 0;
+}
+
+.menu-icerik {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.otel-logo {
+    font-family: var(--baslik-font);
+    font-size: 26px;
+    color: var(--beyaz);
+    text-decoration: none;
+    letter-spacing: 3px;
+    text-align: center;
+}
+
+.menu-linkleri {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.menu-linkleri a {
+    color: var(--beyaz);
+    text-decoration: none;
+    font-size: 14px;
+    padding-bottom: 6px;
+    transition: color 0.3s;
+}
+
+.menu-linkleri a:hover {
+    color: var(--altin);
+}
+
+.menu-linkleri .aktif-link {
+    color: var(--altin);
+    border-bottom: 2px solid var(--altin);
+}
+
+/* Kullanıcı bilgileri */
+
+.kullanici-alani {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+#kullaniciEposta {
+    color: #E5E7EB;
+    font-size: 13px;
+    max-width: 210px;
+    overflow-wrap: anywhere;
+}
+
+#cikisButonu {
+    white-space: nowrap;
+    font-size: 13px;
+    padding: 12px 22px;
+}
+
+/* Sayfa başlığı */
+
+.panel-baslik {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 340px;
+    background-image: url("../assets/images/hero.png");
+    background-position: center 55%;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+.panel-karartma {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        rgba(11, 26, 42, 0.82),
+        rgba(11, 26, 42, 0.40)
+    );
+}
+
+.panel-baslik-icerik {
+    position: relative;
+    z-index: 1;
+    padding: 65px 0 105px;
+    color: var(--beyaz);
+}
+
+.panel-ust-yazi {
+    color: #E5C58C;
+    font-size: 13px;
+    letter-spacing: 6px;
+    margin-bottom: 15px;
+}
+
+.panel-baslik h1 {
+    font-family: var(--baslik-font);
+    font-size: clamp(36px, 4vw, 58px);
+    font-weight: 500;
+    color: var(--beyaz);
+    line-height: 1.2;
+    margin: 0 0 18px;
+}
+
+.panel-baslik-icerik p:last-child {
+    font-size: 16px;
+    color: #F1F1F1;
+}
+
+/* Filtreleme alanı */
+
+.filtre-bolumu {
+    position: relative;
+    z-index: 2;
+    margin-top: -60px;
+}
+
+.filtre-formu {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    align-items: end;
+    gap: 20px;
+    padding: 32px;
+    background-color: var(--beyaz);
+    border-radius: 12px;
+    border-top: 3px solid var(--altin);
+    box-shadow: 0 10px 35px rgba(16, 36, 58, 0.12);
+}
+
+.filtre-formu .form-grup {
+    margin: 0;
+    min-width: 0;
+}
+
+.filtre-formu label {
+    display: block;
+    color: var(--lacivert);
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 9px;
+}
+
+.filtre-formu .form-alani {
+    width: 100%;
+    height: 50px;
+    padding: 0 12px;
+    font-family: var(--metin-font);
+    font-size: 14px;
+    border: 1px solid var(--acik-gri);
+    border-radius: 6px;
+    background-color: #FCFCFC;
+    box-sizing: border-box;
+}
+
+.filtre-formu .form-alani:focus {
+    outline: 2px solid var(--altin);
+    outline-offset: 2px;
+}
+
+.filtre-formu .buton {
+    width: 100%;
+    height: 50px;
+}
+
+/* Oda listeleme alanı */
+
+.oda-liste-bolumu {
+    padding: 75px 0 90px;
+    min-height: 400px;
+}
+
+.liste-baslik {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.liste-baslik h2 {
+    font-family: var(--baslik-font);
+    font-size: 42px;
+    font-weight: 500;
+    color: var(--lacivert);
+    margin: 0;
+}
+
+.altin-cizgi {
+    width: 65px;
+    height: 2px;
+    background-color: var(--altin);
+    margin: 18px auto;
+}
+
+#odaSayisi {
+    color: var(--gri);
+    font-size: 15px;
+}
+
+/* Oda kartları */
+
+.oda-listesi {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+}
+
+.oda-karti {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--beyaz);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.07);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.oda-karti:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14);
+}
+
+.oda-gorsel {
+    position: relative;
+    overflow: hidden;
+}
+
+.oda-gorsel img {
+    display: block;
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    transition: transform 0.4s;
+}
+
+.oda-karti:hover .oda-gorsel img {
+    transform: scale(1.04);
+}
+
+/* Oda numarası etiketi */
+
+.oda-no {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background-color: rgba(16, 36, 58, 0.92);
+    color: var(--beyaz);
+    font-size: 13px;
+    padding: 8px 15px;
+    border-radius: 5px;
+}
+
+/* Oda bilgileri */
+
+.oda-bilgi {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 25px;
+}
+
+.oda-bilgi h3 {
+    font-family: var(--baslik-font);
+    font-size: 27px;
+    font-weight: 500;
+    color: var(--lacivert);
+    margin: 0 0 15px;
+}
+
+.oda-ozellikler {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 14px;
+    color: var(--gri);
+    margin-bottom: 20px;
+}
+
+.oda-fiyat {
+    border-top: 1px solid var(--acik-gri);
+    padding-top: 18px;
+    margin-top: auto;
+    margin-bottom: 20px;
+    color: #866426;
+    font-size: 24px;
+    font-weight: 600;
+}
+
+.oda-fiyat small {
+    color: var(--gri);
+    font-size: 13px;
+    font-weight: 400;
+}
+
+.oda-bilgi .buton {
+    width: 100%;
+    padding: 14px;
+}
+
+.fiyat-bilgi {
+    text-align: center;
+    color: var(--gri);
+    font-size: 13px;
+    margin-top: 35px;
+    line-height: 1.8;
+}
+
+/* Yükleniyor ve mesaj alanları */
+
+.yukleniyor {
+    text-align: center;
+    color: var(--lacivert);
+    padding: 35px;
+    font-size: 16px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+#odaMesaji:empty {
+    display: none;
+}
+
+#odaMesaji {
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.bos-liste {
+    grid-column: 1 / -1;
+    background-color: var(--beyaz);
+    padding: 45px 20px;
+    border-radius: 10px;
+    text-align: center;
+    color: var(--gri);
+}
+
+/* Rezervasyon ve geçmiş sayfaları */
+
+.panel-bolum {
+    padding: 65px 0;
+    min-height: 450px;
+}
+
+.panel-kart {
+    background-color: var(--beyaz);
+    border-radius: 12px;
+    padding: 30px;
+    margin-bottom: 25px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+}
+
+.panel-kart h2 {
+    font-family: var(--baslik-font);
+    font-size: 30px;
+    color: var(--lacivert);
+    margin-bottom: 25px;
+}
+
+/* Rezervasyon durum etiketleri */
+
+.durum-etiket {
+    display: inline-block;
+    padding: 7px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.durum-beklemede {
+    background-color: #FFF3CD;
+    color: #856404;
+}
+
+.durum-onayli {
+    background-color: #D9F2E4;
+    color: #17633C;
+}
+
+.durum-iptal {
+    background-color: #FDECEC;
+    color: #B42318;
+}
+
+.durum-tamamlandi {
+    background-color: #E2ECFA;
+    color: #234D88;
+}
+
+/* İptal butonu */
+
+.buton-iptal {
+    background-color: #B42318;
+    color: var(--beyaz);
+    border: none;
+    border-radius: 6px;
+    padding: 10px 18px;
+    cursor: pointer;
+    font-family: var(--metin-font);
+}
+
+.buton-iptal:hover {
+    background-color: #8D1B13;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Alt bilgi */
+
+.alt-bilgi {
+    background-color: #0B1A2A;
+    text-align: center;
+    padding: 45px 0;
+    border-top: 2px solid var(--altin);
+}
+
+.alt-bilgi h2 {
+    font-family: var(--baslik-font);
+    color: var(--altin);
+    font-size: 26px;
+    letter-spacing: 5px;
+    margin-bottom: 18px;
+}
+
+.alt-bilgi p {
+    font-size: 14px;
+    color: #D2D8DF;
+    margin: 10px 0;
+}
+
+/* Tablet uyumluluğu */
+
+@media (max-width: 1100px) {
+
+    .menu-icerik {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .filtre-formu {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .oda-listesi {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .filtre-formu .buton {
+        grid-column: 1 / -1;
+    }
+}
+
+/* Telefon uyumluluğu */
+
+@media (max-width: 768px) {
+
+    .ust-menu {
+        position: relative;
+    }
+
+    .menu-icerik {
+        flex-direction: column;
+    }
+
+    .menu-linkleri {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .menu-linkleri a {
+        font-size: 13px;
+    }
+
+    .kullanici-alani {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .panel-baslik {
+        min-height: 280px;
+    }
+
+    .panel-baslik-icerik {
+        text-align: center;
+        padding: 55px 0 90px;
+    }
+
+    .panel-baslik h1 {
+        font-size: 35px;
+    }
+
+    .filtre-formu {
+        grid-template-columns: 1fr;
+        padding: 24px;
+    }
+
+    .oda-listesi {
+        grid-template-columns: 1fr;
+    }
+
+    .liste-baslik h2 {
+        font-size: 34px;
+    }
+
+    .panel-kart {
+        padding: 20px;
+    }
+
+    .oda-liste-bolumu {
+        padding: 55px 0;
+    }
+}
+
+/* Hareket hassasiyeti */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .oda-karti,
+    .oda-gorsel img {
+        transition: none;
+    }
+}
+
+
+/* ======================================
+   REZERVASYON OLUŞTURMA SAYFASI
+====================================== */
+
+/* Odalara dönüş bağlantısı */
+
+.geri-link {
+    display: inline-block;
+    color: var(--lacivert);
+    font-size: 15px;
+    text-decoration: none;
+    margin-bottom: 28px;
+    transition: color 0.3s;
+}
+
+.geri-link:hover {
+    color: #866426;
+}
+
+/* Rezervasyon sayfası yerleşimi */
+
+.rezervasyon-duzen {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 35px;
+    align-items: start;
+}
+
+.rezervasyon-duzen .panel-kart {
+    margin-bottom: 0;
+    min-width: 0;
+}
+
+/* Seçilen oda kartı */
+
+.secilen-oda {
+    overflow: hidden;
+    padding: 0;
+}
+
+.secilen-oda img {
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+    display: block;
+}
+
+.secilen-oda-bilgi {
+    padding: 30px;
+}
+
+.secilen-oda-bilgi h2 {
+    font-family: var(--baslik-font);
+    font-size: 32px;
+    color: var(--lacivert);
+    font-weight: 500;
+    margin: 0 0 25px;
+}
+
+/* Bilgi satırları */
+
+.bilgi-satiri {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--acik-gri);
+}
+
+.bilgi-satiri:last-child {
+    border-bottom: none;
+}
+
+.bilgi-satiri span {
+    color: var(--gri);
+    font-size: 14px;
+}
+
+.bilgi-satiri strong {
+    color: var(--lacivert);
+    font-size: 15px;
+    font-weight: 600;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+/* Rezervasyon özeti */
+
+.rezervasyon-ozet {
+    padding: 35px;
+    border-top: 3px solid var(--altin);
+}
+
+.rezervasyon-ozet h2 {
+    font-family: var(--baslik-font);
+    font-size: 32px;
+    font-weight: 500;
+    text-align: center;
+    margin: 0;
+}
+
+.rezervasyon-ozet .altin-cizgi {
+    margin: 20px auto 30px;
+}
+
+/* Tahmini toplam tutar */
+
+.toplam-tutar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 28px;
+    padding: 22px;
+    background-color: var(--krem);
+    border-radius: 8px;
+    border-left: 4px solid var(--altin);
+}
+
+.toplam-tutar span {
+    color: var(--lacivert);
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.toplam-tutar strong {
+    color: #866426;
+    font-size: 25px;
+    font-weight: 600;
+}
+
+/* Fiyatlandırma açıklaması */
+
+.rezervasyon-uyari {
+    color: var(--gri);
+    font-size: 13px;
+    line-height: 1.8;
+    margin: 18px 0 25px;
+}
+
+/* Onay kutusu */
+
+.onay-alani {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.onay-alani input {
+    width: 18px;
+    height: 18px;
+    margin-top: 3px;
+    flex-shrink: 0;
+    cursor: pointer;
+    accent-color: var(--lacivert);
+}
+
+.onay-alani label {
+    color: var(--antrasit);
+    font-size: 14px;
+    line-height: 1.7;
+    cursor: pointer;
+}
+
+/* Rezervasyon oluşturma butonu */
+
+#rezervasyonButonu {
+    width: 100%;
+    min-height: 54px;
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    transition: background-color 0.3s,
+                transform 0.3s;
+}
+
+#rezervasyonButonu:hover:not(:disabled) {
+    background-color: #1C3956;
+    transform: translateY(-2px);
+}
+
+#rezervasyonButonu:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Rezervasyon bilgilendirme notu */
+
+.rezervasyon-not {
+    color: var(--gri);
+    text-align: center;
+    font-size: 13px;
+    line-height: 1.8;
+    margin-top: 22px;
+}
+
+/* Başarı ve hata mesajları */
+
+#rezervasyonMesaji:empty {
+    display: none;
+}
+
+#rezervasyonMesaji {
+    margin-bottom: 25px;
+    padding: 18px;
+    text-align: center;
+    border-radius: 8px;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+#rezervasyonMesaji.mesaj-basarili {
+    background-color: #E8F6EE;
+    color: #17633C;
+    border: 1px solid #B8E3CA;
+}
+
+#rezervasyonMesaji.mesaj-hata {
+    background-color: #FDECEC;
+    color: #B42318;
+    border: 1px solid #F5C5C5;
+}
+
+/* Tablet uyumluluğu */
+
+@media (max-width: 1000px) {
+
+    .rezervasyon-duzen {
+        gap: 22px;
+    }
+
+    .rezervasyon-ozet {
+        padding: 25px;
+    }
+
+    .secilen-oda-bilgi {
+        padding: 25px;
+    }
+
+    .secilen-oda img {
+        height: 270px;
+    }
+
+    .toplam-tutar strong {
+        font-size: 22px;
+    }
+}
+
+/* Telefon uyumluluğu */
+
+@media (max-width: 768px) {
+
+    .rezervasyon-duzen {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .secilen-oda img {
+        height: 240px;
+    }
+
+    .secilen-oda-bilgi {
+        padding: 22px;
+    }
+
+    .secilen-oda-bilgi h2 {
+        font-size: 27px;
+    }
+
+    .rezervasyon-ozet {
+        padding: 22px;
+    }
+
+    .rezervasyon-ozet h2 {
+        font-size: 28px;
+    }
+
+    .bilgi-satiri span {
+        font-size: 13px;
+    }
+
+    .bilgi-satiri strong {
+        font-size: 14px;
+    }
+
+    .toplam-tutar {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 18px;
+    }
+
+    .toplam-tutar strong {
+        font-size: 24px;
+    }
+
+    .onay-alani label {
+        font-size: 13px;
+    }
+}
+
+/* ======================================
+   REZERVASYONLARIM SAYFASI
+====================================== */
+
+/* Rezervasyon listesi başlığı */
+
+.rezervasyon-liste-baslik {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.rezervasyon-liste-baslik h2 {
+    margin: 0;
+    font-size: 32px;
+    font-weight: 500;
+    color: var(--lacivert);
+}
+
+.rezervasyon-liste-baslik .buton {
+    text-decoration: none;
+    text-align: center;
+    padding: 14px 24px;
+    font-size: 14px;
+}
+
+/* Durum filtreleme alanı */
+
+.durum-filtre {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+    padding: 20px;
+    background-color: var(--krem);
+    border-radius: 8px;
+    margin-bottom: 25px;
+    border-left: 4px solid var(--altin);
+}
+
+.durum-filtre label {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--lacivert);
+}
+
+.durum-filtre .form-alani {
+    width: 250px;
+    max-width: 100%;
+    height: 45px;
+    padding: 0 15px;
+    background-color: var(--beyaz);
+    border: 1px solid var(--acik-gri);
+    border-radius: 6px;
+    font-family: var(--metin-font);
+    font-size: 14px;
+    cursor: pointer;
+    box-sizing: border-box;
+}
+
+.durum-filtre .form-alani:focus {
+    outline: 2px solid var(--altin);
+    outline-offset: 2px;
+}
+
+/* Rezervasyon sayısı */
+
+#rezervasyonSayisi {
+    color: var(--gri);
+    font-size: 14px;
+    margin: 20px 0;
+}
+
+/* Tablo düzeni */
+
+.panel-kart .tablo-kapsayici {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: 8px;
+    border: 1px solid var(--acik-gri);
+}
+
+.panel-kart .otel-tablo {
+    width: 100%;
+    min-width: 850px;
+    border-collapse: collapse;
+    margin: 0;
+}
+
+.panel-kart .otel-tablo thead th {
+    background-color: var(--lacivert);
+    color: var(--beyaz);
+    font-size: 14px;
+    font-weight: 500;
+    padding: 19px 15px;
+    text-align: center;
+    white-space: nowrap;
+    border: none;
+}
+
+.panel-kart .otel-tablo tbody td {
+    padding: 19px 15px;
+    text-align: center;
+    font-size: 14px;
+    color: var(--antrasit);
+    border: none;
+    border-bottom: 1px solid var(--acik-gri);
+    white-space: nowrap;
+}
+
+.panel-kart .otel-tablo tbody tr:nth-child(even) {
+    background-color: #FAFAFA;
+}
+
+.panel-kart .otel-tablo tbody tr:hover {
+    background-color: #F8F3E9;
+}
+
+.panel-kart .otel-tablo tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Rezervasyon numarası */
+
+.rezervasyon-no {
+    font-weight: 600;
+    color: var(--lacivert);
+}
+
+/* İptal işlemi bulunmayan kayıtlar */
+
+.islem-yok {
+    color: var(--gri);
+    font-size: 13px;
+}
+
+/* İptal butonu */
+
+.panel-kart .buton-iptal {
+    font-size: 13px;
+    padding: 9px 16px;
+    border-radius: 6px;
+    transition: background-color 0.3s;
+}
+
+/* Boş liste */
+
+#bosListe {
+    margin-top: 20px;
+    border: 1px dashed #D8D8D8;
+    background-color: #FCFCFC;
+    padding: 45px 20px;
+    border-radius: 8px;
+    text-align: center;
+    color: var(--gri);
+}
+
+/* Mobil uyumluluk */
+
+@media (max-width: 768px) {
+
+    .rezervasyon-liste-baslik {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .rezervasyon-liste-baslik h2 {
+        font-size: 26px;
+        text-align: center;
+    }
+
+    .rezervasyon-liste-baslik .buton {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .durum-filtre {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+        padding: 16px;
+    }
+
+    .durum-filtre .form-alani {
+        width: 100%;
+    }
+
+    .panel-kart .otel-tablo thead th,
+    .panel-kart .otel-tablo tbody td {
+        font-size: 13px;
+        padding: 14px 12px;
+    }
+}
+
+/* ======================================
+   KONAKLAMA GEÇMİŞİ SAYFASI
+====================================== */
+
+/* Özet kartlarının yerleşimi */
+
+.gecmis-ozet {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+    margin-bottom: 35px;
+}
+
+/* Özet kartları */
+
+.ozet-karti {
+    background-color: var(--beyaz);
+    border-radius: 12px;
+    padding: 30px;
+    text-align: center;
+    border-top: 3px solid var(--altin);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.07);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.ozet-karti:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+}
+
+.ozet-karti p {
+    font-family: var(--metin-font);
+    color: var(--gri);
+    font-size: 15px;
+    margin: 0 0 15px;
+}
+
+.ozet-karti strong {
+    display: block;
+    font-family: var(--baslik-font);
+    color: var(--lacivert);
+    font-size: 32px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+/* Toplam ödeme kartı */
+
+#toplamOdeme {
+    color: #866426;
+}
+
+/* Konaklama tablosu */
+
+#gecmisListesi td {
+    vertical-align: middle;
+}
+
+#gecmisListesi td:first-child {
+    font-weight: 600;
+    color: var(--lacivert);
+}
+
+#gecmisListesi td:last-child {
+    color: #866426;
+    font-weight: 600;
+}
+
+/* Konaklama geçmişi mesajları */
+
+#gecmisMesaji:empty {
+    display: none;
+}
+
+#gecmisMesaji {
+    margin-bottom: 25px;
+    padding: 18px;
+    text-align: center;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+#gecmisMesaji.mesaj-hata {
+    background-color: #FDECEC;
+    color: #B42318;
+    border: 1px solid #F5C5C5;
+}
+
+/* Boş konaklama geçmişi */
+
+#bosListe h3 {
+    font-family: var(--baslik-font);
+    color: var(--lacivert);
+    font-size: 25px;
+    font-weight: 500;
+    margin: 0 0 15px;
+}
+
+#bosListe p {
+    color: var(--gri);
+    font-size: 14px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+/* Tablet uyumluluğu */
+
+@media (max-width: 1000px) {
+
+    .gecmis-ozet {
+        gap: 18px;
+    }
+
+    .ozet-karti {
+        padding: 24px 15px;
+    }
+
+    .ozet-karti strong {
+        font-size: 26px;
+    }
+}
+
+/* Telefon uyumluluğu */
+
+@media (max-width: 768px) {
+
+    .gecmis-ozet {
+        grid-template-columns: 1fr;
+        gap: 18px;
+        margin-bottom: 25px;
+    }
+
+    .ozet-karti {
+        padding: 25px;
+    }
+
+    .ozet-karti strong {
+        font-size: 28px;
+    }
+
+    .ozet-karti p {
+        font-size: 14px;
+    }
+
+    #bosListe h3 {
+        font-size: 22px;
+    }
+}
+
+/* Misafir paneli mobil menü */
+
+.misafir-menu-butonu {
+    display: none;
+}
+
+@media (max-width: 768px) {
+
+    .ust-menu {
+        padding: 16px 0;
+    }
+
+    .menu-icerik.mobil-hazir {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .mobil-hazir .otel-logo {
+        grid-column: 1;
+        grid-row: 1;
+        justify-self: start;
+        font-size: 21px;
+        letter-spacing: 2px;
+    }
+
+    .misafir-menu-butonu {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 5px;
+        width: 44px;
+        height: 44px;
+        padding: 0;
+        background: transparent;
+        border: 1px solid var(--altin);
+        border-radius: 6px;
+        cursor: pointer;
+        grid-column: 2;
+        grid-row: 1;
+    }
+
+    .misafir-menu-butonu span {
+        width: 22px;
+        height: 2px;
+        background-color: var(--altin);
+        transition: transform 0.3s, opacity 0.3s;
+    }
+
+    .misafir-menu-butonu[aria-expanded="true"] span:first-child {
+        transform: translateY(7px) rotate(45deg);
+    }
+
+    .misafir-menu-butonu[aria-expanded="true"] span:nth-child(2) {
+        opacity: 0;
+    }
+
+    .misafir-menu-butonu[aria-expanded="true"] span:last-child {
+        transform: translateY(-7px) rotate(-45deg);
+    }
+
+    .mobil-hazir nav,
+    .mobil-hazir .kullanici-alani {
+        display: none;
+        grid-column: 1 / -1;
+        width: 100%;
+    }
+
+    .mobil-hazir.menu-acik nav {
+        display: block;
+        border-top: 1px solid rgba(197, 160, 89, 0.3);
+        padding-top: 12px;
+    }
+
+    .mobil-hazir.menu-acik .kullanici-alani {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 16px;
+        padding: 18px 0 6px;
+        border-top: 1px solid rgba(197, 160, 89, 0.3);
+    }
+
+    .mobil-hazir .menu-linkleri {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+    }
+
+    .mobil-hazir .menu-linkleri a {
+        display: block;
+        text-align: center;
+        padding: 13px;
+        font-size: 14px;
+    }
+
+    .mobil-hazir .menu-linkleri .aktif-link {
+        color: var(--altin);
+        border-bottom: none;
+        background-color: rgba(197, 160, 89, 0.1);
+        border-radius: 6px;
+    }
+
+    .mobil-hazir #kullaniciEposta {
+        max-width: 100%;
+        text-align: center;
+        overflow-wrap: anywhere;
+    }
+
+    .mobil-hazir #cikisButonu {
+        width: 100%;
+        max-width: 260px;
+        padding: 12px 20px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .misafir-menu-butonu span {
+        transition: none;
+    }
+}
+
+/* Mobil rezervasyon ve konaklama kartları */
+
+@media (max-width: 768px) {
+
+    .panel-kart .tablo-kapsayici {
+        width: 100%;
+        overflow: visible;
+        border: none;
+        border-radius: 0;
+    }
+
+    .panel-kart .otel-tablo {
+        display: block;
+        width: 100%;
+        min-width: 0;
+        border: none;
+        background: transparent;
+    }
+
+    .panel-kart .otel-tablo thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+
+    .panel-kart .otel-tablo tbody {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        width: 100%;
+    }
+
+    .panel-kart .otel-tablo tbody tr,
+    .panel-kart .otel-tablo tbody tr:nth-child(even),
+    .panel-kart .otel-tablo tbody tr:hover {
+        display: block;
+        width: 100%;
+        box-sizing: border-box;
+        background-color: var(--beyaz);
+        border: 1px solid var(--acik-gri);
+        border-top: 3px solid var(--altin);
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 4px 14px rgba(16, 36, 58, 0.07);
+    }
+
+    .panel-kart .otel-tablo tbody tr td,
+    .panel-kart .otel-tablo tbody tr:last-child td {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        width: 100%;
+        box-sizing: border-box;
+        padding: 14px;
+        text-align: right;
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--lacivert);
+        white-space: normal;
+        overflow-wrap: anywhere;
+        border: none;
+        border-bottom: 1px solid var(--acik-gri);
+    }
+
+    .panel-kart .otel-tablo tbody tr td::before {
+        content: attr(data-baslik);
+        text-align: left;
+        color: var(--gri);
+        font-size: 13px;
+        font-weight: 500;
+        flex-shrink: 0;
+        max-width: 48%;
+    }
+
+    .panel-kart .otel-tablo tbody tr td:first-child {
+        background-color: var(--lacivert);
+        color: var(--beyaz);
+        font-size: 15px;
+        font-weight: 600;
+        padding: 16px 14px;
+    }
+
+    .panel-kart .otel-tablo tbody tr td:first-child::before {
+        color: var(--altin);
+        font-weight: 600;
+    }
+
+    .panel-kart .otel-tablo tbody tr td:last-child {
+        border-bottom: none;
+        background-color: var(--krem);
+    }
+
+    .panel-kart .otel-tablo tbody td button {
+        min-height: 44px;
+        padding: 10px 18px;
+        font-size: 13px;
+        border-radius: 6px;
+    }
+}
+
+/* Mobil konaklama numarası renk düzeltmesi */
+
+@media (max-width: 768px) {
+
+    #gecmisListesi td:first-child {
+        color: var(--beyaz);
+    }
+}

@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>MELİMARE HOTEL | Odalar</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/misafir.css">
+</head>
+
+<body>
+
+    <!-- Üst menü -->
+    <header class="ust-menu">
+
+        <div class="icerik menu-icerik">
+
+            <a href="../index.html" class="otel-logo">
+                MELİMARE
+                <span>HOTEL</span>
+            </a>
+
+            <nav>
+
+                <ul class="menu-linkleri">
+
+                    <li>
+                        <a href="odalar.html"
+                           class="aktif-link"
+                           aria-current="page">
+                            Odalar
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="rezervasyonlarim.html">
+                            Rezervasyonlarım
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="gecmis.html">
+                            Konaklama Geçmişim
+                        </a>
+                    </li>
+
+                </ul>
+
+            </nav>
+
+            <div class="kullanici-alani">
+
+                <span id="kullaniciEposta"></span>
+
+                <button type="button"
+                        id="cikisButonu"
+                        class="buton buton-altin">
+
+                    Çıkış Yap
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </header>
+
+    <main>
+
+        <!-- Sayfa başlığı -->
+        <section class="panel-baslik">
+
+            <div class="panel-karartma"></div>
+
+            <div class="icerik panel-baslik-icerik">
+
+                <p class="panel-ust-yazi">
+                    MELİMARE HOTEL
+                </p>
+
+                <h1>Konaklamanızı Planlayın</h1>
+
+                <p>
+                    Size en uygun odayı keşfedin ve
+                    rezervasyonunuzu oluşturun.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- Oda arama ve filtreleme -->
+        <section class="filtre-bolumu">
+
+            <div class="icerik">
+
+                <form id="odaAramaForm" class="filtre-formu">
+
+                    <div class="form-grup">
+
+                        <label for="girisTarihi">
+                            Giriş Tarihi
+                        </label>
+
+                        <input type="date"
+                               id="girisTarihi"
+                               class="form-alani"
+                               required>
+
+                    </div>
+
+                    <div class="form-grup">
+
+                        <label for="cikisTarihi">
+                            Çıkış Tarihi
+                        </label>
+
+                        <input type="date"
+                               id="cikisTarihi"
+                               class="form-alani"
+                               required>
+
+                    </div>
+
+                    <div class="form-grup">
+
+                        <label for="kisiSayisi">
+                            Misafir Sayısı
+                        </label>
+
+                        <select id="kisiSayisi"
+                                class="form-alani">
+
+                            <option value="1">1 Kişi</option>
+                            <option value="2" selected>2 Kişi</option>
+                            <option value="3">3 Kişi</option>
+                            <option value="4">4 Kişi</option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="form-grup">
+
+                        <label for="odaTipi">
+                            Oda Tipi
+                        </label>
+
+                        <select id="odaTipi"
+                                class="form-alani">
+
+                            <option value="">
+                                Tüm Odalar
+                            </option>
+
+                            <option value="1">
+                                Standart Oda
+                            </option>
+
+                            <option value="2">
+                                Deluxe Oda
+                            </option>
+
+                            <option value="3">
+                                Suit Oda
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <button type="submit"
+                            id="odaAraButonu"
+                            class="buton buton-lacivert">
+
+                        Oda Ara
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </section>
+
+        <!-- Müsait odaların listeleneceği alan -->
+        <section class="oda-liste-bolumu">
+
+            <div class="icerik">
+
+                <div class="liste-baslik">
+
+                    <h2>Müsait Odalar</h2>
+
+                    <div class="altin-cizgi"></div>
+
+                    <p id="odaSayisi" aria-live="polite"></p>
+
+                </div>
+
+                <!-- Başarı ve hata mesajları -->
+                <div id="odaMesaji"
+                     aria-live="polite">
+                </div>
+
+                <!-- Yükleme bilgisi -->
+                <div id="yukleniyor"
+                     class="yukleniyor"
+                     role="status"
+                     hidden>
+
+                    Odalar yükleniyor...
+
+                </div>
+
+                <!-- Odalar JavaScript ile eklenecek -->
+                <div id="odaListesi"
+                     class="oda-listesi">
+
+                </div>
+
+                <p class="fiyat-bilgi">
+                    Gösterilen fiyatlar gecelik temel oda
+                    fiyatlarıdır. Sezon fiyatlandırmasına
+                    göre değişiklik gösterebilir.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Alt bilgi -->
+    <footer class="alt-bilgi">
+
+        <div class="icerik">
+
+            <h2>MELİMARE HOTEL</h2>
+
+            <p>İki şehrin hikâyesi, tek bir huzur.</p>
+
+            <p>© 2026 Melimare Hotel</p>
+
+        </div>
+
+    </footer>
+
+    <!-- JavaScript dosyaları -->
+    <script src="../js/api.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/misafir.js"></script>
+    <script src="../js/odalar.js"></script>
+
+</body>
+
+</html>

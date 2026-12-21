@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>MELİMARE HOTEL | Konaklama Geçmişim</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/misafir.css">
+</head>
+
+<body>
+
+    <!-- Üst menü -->
+    <header class="ust-menu">
+
+        <div class="icerik menu-icerik">
+
+            <a href="../index.html" class="otel-logo">
+                MELİMARE
+                <span>HOTEL</span>
+            </a>
+
+            <nav>
+
+                <ul class="menu-linkleri">
+
+                    <li>
+                        <a href="odalar.html">
+                            Odalar
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="rezervasyonlarim.html">
+                            Rezervasyonlarım
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="gecmis.html"
+                           class="aktif-link"
+                           aria-current="page">
+                            Konaklama Geçmişim
+                        </a>
+                    </li>
+
+                </ul>
+
+            </nav>
+
+            <div class="kullanici-alani">
+
+                <span id="kullaniciEposta"></span>
+
+                <button type="button"
+                        id="cikisButonu"
+                        class="buton buton-altin">
+
+                    Çıkış Yap
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </header>
+
+    <main>
+
+        <!-- Sayfa başlığı -->
+        <section class="panel-baslik">
+
+            <div class="panel-karartma"></div>
+
+            <div class="icerik panel-baslik-icerik">
+
+                <p class="panel-ust-yazi">
+                    MELİMARE HOTEL
+                </p>
+
+                <h1>Konaklama Geçmişim</h1>
+
+                <p>
+                    Geçmiş konaklamalarınızı ve ödeme
+                    bilgilerinizi görüntüleyin.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- Konaklama geçmişi -->
+        <section class="panel-bolum">
+
+            <div class="icerik">
+
+                <!-- Özet kartları -->
+                <div class="gecmis-ozet"
+                     id="gecmisOzet"
+                     hidden>
+
+                    <div class="ozet-karti">
+
+                        <p>Toplam Konaklama</p>
+
+                        <strong id="toplamKonaklama">
+                            0
+                        </strong>
+
+                    </div>
+
+                    <div class="ozet-karti">
+
+                        <p>Toplam Ödeme</p>
+
+                        <strong id="toplamOdeme">
+                            ₺0,00
+                        </strong>
+
+                    </div>
+
+                    <div class="ozet-karti">
+
+                        <p>Son Konaklama Çıkışı</p>
+
+                        <strong id="sonKonaklama">
+                            —
+                        </strong>
+
+                    </div>
+
+                </div>
+
+                <!-- Geçmiş konaklama tablosu -->
+                <div class="panel-kart">
+
+                    <div class="rezervasyon-liste-baslik">
+
+                        <h2>Geçmiş Konaklamalarım</h2>
+
+                        <a href="odalar.html"
+                           class="buton buton-lacivert">
+
+                            Yeni Rezervasyon
+
+                        </a>
+
+                    </div>
+
+                    <!-- İşlem mesajları -->
+                    <div id="gecmisMesaji"
+                         aria-live="polite">
+                    </div>
+
+                    <!-- Yükleme bilgisi -->
+                    <div id="yukleniyor"
+                         class="yukleniyor"
+                         role="status"
+                         hidden>
+
+                        Konaklama geçmişi yükleniyor...
+
+                    </div>
+
+                    <div class="tablo-kapsayici"
+                         id="tabloAlani"
+                         hidden>
+
+                        <table class="otel-tablo">
+
+                            <thead>
+
+                                <tr>
+                                    <th>Konaklama No</th>
+                                    <th>Rezervasyon No</th>
+                                    <th>Oda No</th>
+                                    <th>Oda Tipi</th>
+                                    <th>Giriş Tarihi</th>
+                                    <th>Çıkış Tarihi</th>
+                                    <th>Kişi</th>
+                                    <th>Toplam Ödeme</th>
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="gecmisListesi">
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <!-- Konaklama bulunamadığında -->
+                    <div id="bosListe"
+                         class="bos-liste"
+                         hidden>
+
+                        <h3>
+                            Henüz konaklama geçmişiniz bulunmuyor.
+                        </h3>
+
+                        <p>
+                            Tamamlanan konaklamalarınız
+                            burada görüntülenecektir.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Alt bilgi -->
+    <footer class="alt-bilgi">
+
+        <div class="icerik">
+
+            <h2>MELİMARE HOTEL</h2>
+
+            <p>İki şehrin hikâyesi, tek bir huzur.</p>
+
+            <p>© 2026 Melimare Hotel</p>
+
+        </div>
+
+    </footer>
+
+    <script src="../js/api.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/misafir.js"></script>
+    <script src="../js/gecmis.js"></script>
+
+</body>
+
+</html>

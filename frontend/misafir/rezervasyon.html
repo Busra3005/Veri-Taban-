@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>MELİMARE HOTEL | Rezervasyon Oluştur</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/misafir.css">
+</head>
+
+<body>
+
+    <!-- Üst menü -->
+    <header class="ust-menu">
+
+        <div class="icerik menu-icerik">
+
+            <a href="../index.html" class="otel-logo">
+                MELİMARE
+                <span>HOTEL</span>
+            </a>
+
+            <nav>
+
+                <ul class="menu-linkleri">
+
+                    <li>
+                        <a href="odalar.html">
+                            Odalar
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="rezervasyonlarim.html">
+                            Rezervasyonlarım
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="gecmis.html">
+                            Konaklama Geçmişim
+                        </a>
+                    </li>
+
+                </ul>
+
+            </nav>
+
+            <div class="kullanici-alani">
+
+                <span id="kullaniciEposta"></span>
+
+                <button type="button"
+                        id="cikisButonu"
+                        class="buton buton-altin">
+
+                    Çıkış Yap
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </header>
+
+    <main>
+
+        <!-- Sayfa başlığı -->
+        <section class="panel-baslik">
+
+            <div class="panel-karartma"></div>
+
+            <div class="icerik panel-baslik-icerik">
+
+                <p class="panel-ust-yazi">
+                    MELİMARE HOTEL
+                </p>
+
+                <h1>Rezervasyon Oluştur</h1>
+
+                <p>
+                    Konaklama bilgilerinizi kontrol ederek
+                    rezervasyon talebinizi oluşturun.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- Rezervasyon bilgileri -->
+        <section class="panel-bolum">
+
+            <div class="icerik">
+
+                <a href="odalar.html" class="geri-link">
+                    ← Odalara Dön
+                </a>
+
+                <div id="rezervasyonMesaji"
+                     aria-live="polite">
+                </div>
+
+                <div class="rezervasyon-duzen"
+                     id="rezervasyonAlan"
+                     hidden>
+
+                    <!-- Seçilen oda -->
+                    <article class="panel-kart secilen-oda">
+
+                        <img id="odaGorseli"
+                             alt="Seçilen oda">
+
+                        <div class="secilen-oda-bilgi">
+
+                            <h2 id="odaTipAdi"></h2>
+
+                            <div class="bilgi-satiri">
+                                <span>Oda Numarası</span>
+                                <strong id="odaNo"></strong>
+                            </div>
+
+                            <div class="bilgi-satiri">
+                                <span>Kat</span>
+                                <strong id="odaKat"></strong>
+                            </div>
+
+                            <div class="bilgi-satiri">
+                                <span>Kapasite</span>
+                                <strong id="odaKapasite"></strong>
+                            </div>
+
+                            <div class="bilgi-satiri">
+                                <span>Gecelik Temel Fiyat</span>
+                                <strong id="odaFiyat"></strong>
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                    <!-- Rezervasyon özeti -->
+                    <section class="panel-kart rezervasyon-ozet">
+
+                        <h2>Rezervasyon Özeti</h2>
+
+                        <div class="altin-cizgi"></div>
+
+                        <div class="bilgi-satiri">
+
+                            <span>Giriş Tarihi</span>
+
+                            <strong id="girisTarihi"></strong>
+
+                        </div>
+
+                        <div class="bilgi-satiri">
+
+                            <span>Çıkış Tarihi</span>
+
+                            <strong id="cikisTarihi"></strong>
+
+                        </div>
+
+                        <div class="bilgi-satiri">
+
+                            <span>Misafir Sayısı</span>
+
+                            <strong id="kisiSayisi"></strong>
+
+                        </div>
+
+                        <div class="bilgi-satiri">
+
+                            <span>Konaklama Süresi</span>
+
+                            <strong id="geceSayisi"></strong>
+
+                        </div>
+
+                        <div class="toplam-tutar">
+
+                            <span>Tahmini Toplam Tutar</span>
+
+                            <strong id="toplamTutar"></strong>
+
+                        </div>
+
+                        <p class="rezervasyon-uyari">
+
+                            Tahmini tutar gecelik temel fiyat
+                            üzerinden hesaplanmaktadır. Sezon
+                            fiyatları ve ek hizmetler nedeniyle
+                            nihai tutar değişebilir.
+
+                        </p>
+
+                        <form id="rezervasyonForm">
+
+                            <div class="onay-alani">
+
+                                <input type="checkbox"
+                                       id="bilgiOnay"
+                                       required>
+
+                                <label for="bilgiOnay">
+
+                                    Rezervasyon bilgilerimi
+                                    kontrol ettim ve onaylıyorum.
+
+                                </label>
+
+                            </div>
+
+                            <button type="submit"
+                                    id="rezervasyonButonu"
+                                    class="buton buton-lacivert">
+
+                                Rezervasyon Oluştur
+
+                            </button>
+
+                        </form>
+
+                        <p class="rezervasyon-not">
+
+                            Rezervasyonunuz otel yetkilisinin
+                            onayından sonra kesinleşecektir.
+
+                        </p>
+
+                    </section>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Alt bilgi -->
+    <footer class="alt-bilgi">
+
+        <div class="icerik">
+
+            <h2>MELİMARE HOTEL</h2>
+
+            <p>İki şehrin hikâyesi, tek bir huzur.</p>
+
+            <p>© 2026 Melimare Hotel</p>
+
+        </div>
+
+    </footer>
+
+    <script src="../js/api.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/misafir.js"></script>
+    <script src="../js/rezervasyon.js"></script>
+
+</body>
+
+</html>

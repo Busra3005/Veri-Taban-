@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>MELİMARE HOTEL | Rezervasyonlarım</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/misafir.css">
+</head>
+
+<body>
+
+    <!-- Üst menü -->
+    <header class="ust-menu">
+
+        <div class="icerik menu-icerik">
+
+            <a href="../index.html" class="otel-logo">
+                MELİMARE
+                <span>HOTEL</span>
+            </a>
+
+            <nav>
+
+                <ul class="menu-linkleri">
+
+                    <li>
+                        <a href="odalar.html">
+                            Odalar
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="rezervasyonlarim.html"
+                           class="aktif-link"
+                           aria-current="page">
+                            Rezervasyonlarım
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="gecmis.html">
+                            Konaklama Geçmişim
+                        </a>
+                    </li>
+
+                </ul>
+
+            </nav>
+
+            <div class="kullanici-alani">
+
+                <span id="kullaniciEposta"></span>
+
+                <button type="button"
+                        id="cikisButonu"
+                        class="buton buton-altin">
+
+                    Çıkış Yap
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </header>
+
+    <main>
+
+        <!-- Sayfa başlığı -->
+        <section class="panel-baslik">
+
+            <div class="panel-karartma"></div>
+
+            <div class="icerik panel-baslik-icerik">
+
+                <p class="panel-ust-yazi">
+                    MELİMARE HOTEL
+                </p>
+
+                <h1>Rezervasyonlarım</h1>
+
+                <p>
+                    Rezervasyonlarınızı görüntüleyin
+                    ve konaklama planlarınızı yönetin.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- Rezervasyon listesi -->
+        <section class="panel-bolum">
+
+            <div class="icerik">
+
+                <div class="panel-kart">
+
+                    <div class="rezervasyon-liste-baslik">
+
+                        <h2>Rezervasyon Bilgilerim</h2>
+
+                        <a href="odalar.html"
+                           class="buton buton-lacivert">
+
+                            Yeni Rezervasyon
+
+                        </a>
+
+                    </div>
+
+                    <!-- Durum filtreleme -->
+                    <div class="durum-filtre">
+
+                        <label for="durumFiltre">
+                            Rezervasyon Durumu
+                        </label>
+
+                        <select id="durumFiltre"
+                                class="form-alani">
+
+                            <option value="">
+                                Tüm Rezervasyonlar
+                            </option>
+
+                            <option value="beklemede">
+                                Beklemede
+                            </option>
+
+                            <option value="onayli">
+                                Onaylandı
+                            </option>
+
+                            <option value="iptal">
+                                İptal Edildi
+                            </option>
+
+                            <option value="tamamlandi">
+                                Tamamlandı
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <!-- İşlem mesajları -->
+                    <div id="rezervasyonMesaji"
+                         aria-live="polite">
+                    </div>
+
+                    <!-- Yükleme bilgisi -->
+                    <div id="yukleniyor"
+                         class="yukleniyor"
+                         role="status"
+                         hidden>
+
+                        Rezervasyonlar yükleniyor...
+
+                    </div>
+
+                    <p id="rezervasyonSayisi"
+                       aria-live="polite">
+                    </p>
+
+                    <!-- Rezervasyon tablosu -->
+                    <div class="tablo-kapsayici"
+                         id="tabloAlani"
+                         hidden>
+
+                        <table class="otel-tablo">
+
+                            <thead>
+
+                                <tr>
+                                    <th>Rezervasyon No</th>
+                                    <th>Oda No</th>
+                                    <th>Giriş Tarihi</th>
+                                    <th>Çıkış Tarihi</th>
+                                    <th>Misafir Sayısı</th>
+                                    <th>Durum</th>
+                                    <th>İşlem</th>
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="rezervasyonListesi">
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <!-- Boş liste bilgisi -->
+                    <div id="bosListe"
+                         class="bos-liste"
+                         hidden>
+
+                        Görüntülenecek rezervasyon bulunamadı.
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Alt bilgi -->
+    <footer class="alt-bilgi">
+
+        <div class="icerik">
+
+            <h2>MELİMARE HOTEL</h2>
+
+            <p>İki şehrin hikâyesi, tek bir huzur.</p>
+
+            <p>© 2026 Melimare Hotel</p>
+
+        </div>
+
+    </footer>
+
+    <script src="../js/api.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/misafir.js"></script>
+    <script src="../js/rezervasyonlarim.js"></script>
+
+</body>
+
+</html>

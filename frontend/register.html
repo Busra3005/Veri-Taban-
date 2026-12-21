@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>MELİMARE HOTEL | Kayıt Ol</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/auth.css">
+</head>
+
+<body>
+
+    <main class="auth-sayfa">
+
+        <!-- Sol taraftaki otel görseli -->
+        <section class="auth-gorsel kayit-gorsel">
+
+            <div class="auth-karartma"></div>
+
+            <div class="auth-gorsel-icerik">
+
+                <a href="index.html" class="otel-logo">
+                    MELİMARE
+                    <span>HOTEL</span>
+                </a>
+
+                <h1>
+                    Huzurlu bir konaklama
+                    <br>
+                    burada başlıyor.
+                </h1>
+
+                <p>
+                    Melimare Hotel ailesine katılın,
+                    size özel konaklama deneyimini keşfedin.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- Kayıt formu alanı -->
+        <section class="auth-form-alani">
+
+            <div class="auth-kutu kayit-kutu">
+
+                <a href="index.html" class="geri-link">
+                    ← Ana Sayfaya Dön
+                </a>
+
+                <div class="auth-baslik">
+
+                    <h2>Hesap Oluştur</h2>
+
+                    <div class="altin-cizgi"></div>
+
+                    <p>
+                        Rezervasyon yapabilmek için kayıt olun.
+                    </p>
+
+                </div>
+
+                <form id="kayitForm" method="post">
+
+                    <!-- Ad ve soyad -->
+                    <div class="form-satir">
+
+                        <div class="form-grup">
+
+                            <label for="ad">Ad *</label>
+
+                            <input type="text"
+                                   id="ad"
+                                   class="form-alani"
+                                   placeholder="Adınız"
+                                   maxlength="50"
+                                   autocomplete="given-name"
+                                   required>
+
+                        </div>
+
+                        <div class="form-grup">
+
+                            <label for="soyad">Soyad *</label>
+
+                            <input type="text"
+                                   id="soyad"
+                                   class="form-alani"
+                                   placeholder="Soyadınız"
+                                   maxlength="50"
+                                   autocomplete="family-name"
+                                   required>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Kimlik ve telefon -->
+                    <div class="form-satir">
+
+                        <div class="form-grup">
+
+                            <label for="kimlikNo">
+                                TC / Pasaport No *
+                            </label>
+
+                            <input type="text"
+                                   id="kimlikNo"
+                                   class="form-alani"
+                                   placeholder="Kimlik numaranız"
+                                   maxlength="20"
+                                   autocomplete="off"
+                                   required>
+
+                        </div>
+
+                        <div class="form-grup">
+
+                            <label for="telefon">
+                                Telefon
+                            </label>
+
+                            <input type="tel"
+                                   id="telefon"
+                                   class="form-alani"
+                                   placeholder="05XX XXX XX XX"
+                                   maxlength="20"
+                                   autocomplete="tel">
+
+                        </div>
+
+                    </div>
+
+                    <!-- E-posta ve doğum tarihi -->
+                    <div class="form-satir">
+
+                        <div class="form-grup">
+
+                            <label for="eposta">
+                                E-posta *
+                            </label>
+
+                            <input type="email"
+                                   id="eposta"
+                                   class="form-alani"
+                                   placeholder="ornek@email.com"
+                                   maxlength="100"
+                                   autocomplete="email"
+                                   required>
+
+                        </div>
+
+                        <div class="form-grup">
+
+                            <label for="dogumTarihi">
+                                Doğum Tarihi
+                            </label>
+
+                            <input type="date"
+                                   id="dogumTarihi"
+                                   class="form-alani"
+                                   autocomplete="bday">
+
+                        </div>
+
+                    </div>
+
+                    <!-- Şifre alanları -->
+                    <div class="form-satir">
+
+                        <div class="form-grup">
+
+                            <label for="sifre">
+                                Şifre *
+                            </label>
+
+                            <div class="sifre-alani">
+
+                                <input type="password"
+                                       id="sifre"
+                                       class="form-alani"
+                                       placeholder="En az 8 karakter"
+                                       minlength="8"
+                                       autocomplete="new-password"
+                                       required>
+
+                                <button type="button"
+                                        id="sifreGoster"
+                                        class="sifre-goster"
+                                        aria-pressed="false">
+                                    Göster
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                        <div class="form-grup">
+
+                            <label for="sifreTekrar">
+                                Şifre Tekrarı *
+                            </label>
+
+                            <div class="sifre-alani">
+
+                                <input type="password"
+                                       id="sifreTekrar"
+                                       class="form-alani"
+                                       placeholder="Şifrenizi tekrarlayın"
+                                       minlength="8"
+                                       autocomplete="new-password"
+                                       required>
+
+                                <button type="button"
+                                        id="sifreTekrarGoster"
+                                        class="sifre-goster"
+                                        aria-pressed="false">
+                                    Göster
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <p class="zorunlu-bilgi">
+                        * ile belirtilen alanlar zorunludur.
+                    </p>
+
+                    <!-- Başarı ve hata mesajları -->
+                    <div id="kayitMesaji"
+                         aria-live="polite">
+                    </div>
+
+                    <button type="submit"
+                            id="kayitButonu"
+                            class="buton buton-lacivert auth-buton">
+
+                        Kayıt Ol
+
+                    </button>
+
+                </form>
+
+                <div class="auth-alt">
+
+                    <p>
+                        Zaten hesabınız var mı?
+
+                        <a href="login.html">
+                            Giriş Yap
+                        </a>
+                    </p>
+
+                </div>
+
+                <div class="auth-telif">
+                    © 2026 MELİMARE HOTEL
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/register.js"></script>
+
+</body>
+
+</html>

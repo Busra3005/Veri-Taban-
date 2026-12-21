@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>MELİMARE HOTEL | Giriş Yap</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/auth.css">
+</head>
+
+<body>
+
+    <main class="auth-sayfa">
+
+        <!-- Sol taraftaki otel görseli -->
+        <section class="auth-gorsel">
+
+            <div class="auth-karartma"></div>
+
+            <div class="auth-gorsel-icerik">
+
+                <a href="index.html" class="otel-logo">
+                    MELİMARE
+                    <span>HOTEL</span>
+                </a>
+
+                <h1>
+                    İki şehrin hikâyesi,
+                    <br>
+                    tek bir huzur.
+                </h1>
+
+                <p>
+                    Karadeniz'in huzuru ve Anadolu'nun
+                    sıcaklığıyla unutulmaz bir konaklama.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- Sağ taraftaki giriş alanı -->
+        <section class="auth-form-alani">
+
+            <div class="auth-kutu">
+
+                <a href="index.html" class="geri-link">
+                    ← Ana Sayfaya Dön
+                </a>
+
+                <div class="auth-baslik">
+
+                    <h2>Hoş Geldiniz</h2>
+
+                    <div class="altin-cizgi"></div>
+
+                    <p>
+                        Hesabınıza giriş yaparak devam edin.
+                    </p>
+
+                </div>
+
+                <!-- Giriş formu -->
+                <form id="girisForm" method="post">
+
+                    <div class="form-grup">
+
+                        <label for="eposta">
+                            E-posta Adresi
+                        </label>
+
+                        <input type="email"
+                               id="eposta"
+                               class="form-alani"
+                               placeholder="ornek@email.com"
+                               maxlength="100"
+                               autocomplete="username"
+                               required>
+
+                    </div>
+
+                    <div class="form-grup">
+
+                        <label for="sifre">
+                            Şifre
+                        </label>
+
+                        <div class="sifre-alani">
+
+                            <input type="password"
+                                   id="sifre"
+                                   class="form-alani"
+                                   placeholder="Şifrenizi giriniz"
+                                   autocomplete="current-password"
+                                   required>
+
+                            <button type="button"
+                                    id="sifreGoster"
+                                    class="sifre-goster"
+                                    aria-pressed="false">
+                                Göster
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Başarı ve hata mesajları -->
+                    <div id="girisMesaji"
+                         aria-live="polite">
+                    </div>
+
+                    <button type="submit"
+                            id="girisButonu"
+                            class="buton buton-lacivert auth-buton">
+
+                        Giriş Yap
+
+                    </button>
+
+                </form>
+
+                <!-- Kayıt sayfasına yönlendirme -->
+                <div class="auth-alt">
+
+                    <p>
+                        Henüz hesabınız yok mu?
+                        <a href="register.html">
+                            Kayıt Ol
+                        </a>
+                    </p>
+
+                </div>
+
+                <div class="auth-telif">
+                    © 2026 MELİMARE HOTEL
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- JavaScript dosyaları -->
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/login.js"></script>
+
+</body>
+
+</html>

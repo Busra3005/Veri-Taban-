@@ -1,0 +1,328 @@
+/* MELİMARE HOTEL - Ortak Tasarım */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --lacivert: #10243A;
+    --altin: #C5A059;
+    --krem: #F8F5EF;
+    --beyaz: #FFFFFF;
+    --antrasit: #292929;
+    --gri: #6B7280;
+    --acik-gri: #E5E7EB;
+    --yesil: #287A50;
+    --kirmizi: #B42318;
+
+    --baslik-font: 'Playfair Display', Georgia, serif;
+    --metin-font: 'Poppins', Arial, sans-serif;
+
+    --golge: 0 8px 24px rgba(16, 36, 58, 0.08);
+    --yuvarlaklik: 12px;
+    --gecis: 0.3s ease;
+}
+
+/* Genel ayarlar */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--krem);
+    color: var(--antrasit);
+    font-family: var(--metin-font);
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--baslik-font);
+    color: var(--lacivert);
+    font-weight: 600;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Ortak sayfa genişliği */
+
+.icerik {
+    width: 92%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Logo */
+
+.otel-logo {
+    font-family: var(--baslik-font);
+    color: var(--altin);
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.otel-logo span {
+    display: block;
+    font-family: var(--metin-font);
+    font-size: 11px;
+    letter-spacing: 6px;
+    text-align: center;
+}
+
+/* Navigasyon */
+
+.ust-menu {
+    background-color: var(--lacivert);
+    padding: 18px 0;
+    border-bottom: 1px solid rgba(197, 160, 89, 0.4);
+}
+
+.menu-icerik {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.menu-linkleri {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.menu-linkleri a {
+    color: var(--beyaz);
+    font-size: 14px;
+    transition: color var(--gecis);
+}
+
+.menu-linkleri a:hover {
+    color: var(--altin);
+}
+
+/* Butonlar */
+
+.buton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 13px 26px;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    font-family: var(--metin-font);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all var(--gecis);
+}
+
+.buton-altin {
+    background-color: var(--altin);
+    color: var(--lacivert);
+}
+
+.buton-altin:hover {
+    background-color: #D6B574;
+    transform: translateY(-2px);
+}
+
+.buton-lacivert {
+    background-color: var(--lacivert);
+    color: var(--beyaz);
+}
+
+.buton-lacivert:hover {
+    background-color: #1D3955;
+    transform: translateY(-2px);
+}
+
+.buton-cerceve {
+    background-color: transparent;
+    color: var(--altin);
+    border-color: var(--altin);
+}
+
+.buton-cerceve:hover {
+    background-color: var(--altin);
+    color: var(--lacivert);
+}
+
+.buton:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Kartlar */
+
+.kart {
+    background-color: var(--beyaz);
+    border-radius: var(--yuvarlaklik);
+    box-shadow: var(--golge);
+    padding: 28px;
+    margin-bottom: 24px;
+}
+
+/* Formlar */
+
+.form-grup {
+    margin-bottom: 18px;
+}
+
+.form-grup label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--lacivert);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.form-alani {
+    width: 100%;
+    padding: 13px 15px;
+    background-color: var(--beyaz);
+    border: 1px solid var(--acik-gri);
+    border-radius: 6px;
+    font-family: var(--metin-font);
+    font-size: 14px;
+    color: var(--antrasit);
+    transition: border-color var(--gecis);
+}
+
+.form-alani:focus {
+    outline: none;
+    border-color: var(--altin);
+    box-shadow: 0 0 0 3px rgba(197, 160, 89, 0.2);
+}
+
+/* Bölüm başlıkları */
+
+.bolum {
+    padding: 70px 0;
+}
+
+.bolum-baslik {
+    text-align: center;
+    font-size: 36px;
+    margin-bottom: 12px;
+}
+
+.bolum-aciklama {
+    text-align: center;
+    color: var(--gri);
+    margin-bottom: 36px;
+}
+
+.altin-cizgi {
+    width: 65px;
+    height: 2px;
+    background-color: var(--altin);
+    margin: 18px auto;
+}
+
+/* Tablolar */
+
+.tablo-kapsayici {
+    overflow-x: auto;
+}
+
+.otel-tablo {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: var(--beyaz);
+}
+
+.otel-tablo th {
+    background-color: var(--lacivert);
+    color: var(--beyaz);
+    font-weight: 500;
+    text-align: left;
+}
+
+.otel-tablo th,
+.otel-tablo td {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--acik-gri);
+}
+
+.otel-tablo tbody tr:hover {
+    background-color: var(--krem);
+}
+
+/* Başarı ve hata mesajları */
+
+.mesaj {
+    padding: 14px;
+    border-radius: 6px;
+    margin-top: 16px;
+    font-size: 14px;
+}
+
+.mesaj-basarili {
+    background-color: #E8F5E9;
+    color: var(--yesil);
+}
+
+.mesaj-hata {
+    background-color: #FDECEC;
+    color: var(--kirmizi);
+}
+
+/* Alt bilgi */
+
+.alt-bilgi {
+    background-color: var(--lacivert);
+    color: var(--beyaz);
+    padding: 36px 0;
+    text-align: center;
+    font-size: 13px;
+}
+
+/* Mobil uyumluluk */
+
+@media (max-width: 768px) {
+
+    .menu-icerik {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .menu-linkleri {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 14px;
+    }
+
+    .otel-logo {
+        font-size: 24px;
+    }
+
+    .bolum {
+        padding: 40px 0;
+    }
+
+    .bolum-baslik {
+        font-size: 28px;
+    }
+
+    .kart {
+        padding: 18px;
+    }
+
+    .otel-tablo {
+        font-size: 13px;
+    }
+}

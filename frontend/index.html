@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>MELİMARE HOTEL | Ana Sayfa</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/anasayfa.css">
+</head>
+
+<body>
+
+    <!-- Üst menü -->
+    <header class="ust-menu">
+        <div class="icerik menu-icerik">
+
+            <a href="index.html" class="otel-logo">
+                MELİMARE <span>HOTEL</span>
+            </a>
+
+           <button
+    type="button"
+    class="mobil-menu-butonu"
+    id="mobilMenuButonu"
+    aria-label="Menüyü aç"
+    aria-expanded="false"
+    aria-controls="anaMenu">
+
+    <span></span>
+    <span></span>
+    <span></span>
+
+</button>
+
+<nav id="anaMenu" aria-label="Ana menü">
+                <ul class="menu-linkleri">
+                    <li><a href="#anasayfa">Ana Sayfa</a></li>
+                    <li><a href="#odalar">Odalar</a></li>
+                    <li><a href="#hizmetler">Hizmetler</a></li>
+                    <li><a href="#hakkimizda">Hakkımızda</a></li>
+                    <li><a href="#iletisim">İletişim</a></li>
+                </ul>
+            </nav>
+
+            <div class="giris-alani" id="girisAlani">
+                <a href="login.html" class="buton buton-altin">
+                    Giriş Yap
+                </a>
+            </div>
+
+        </div>
+    </header>
+
+    <main>
+
+        <!-- Ana görsel -->
+        <section class="hero" id="anasayfa">
+
+            <div class="hero-karartma"></div>
+
+            <div class="icerik hero-icerik">
+
+                <p class="hero-ust-yazi">
+                    MELİMARE HOTEL
+                </p>
+
+                <h1>
+                    İki şehrin hikâyesi,
+                    <br>
+                    tek bir huzur.
+                </h1>
+
+                <p class="hero-aciklama">
+                    Karadeniz'in eşsiz manzarasıyla
+                    Anadolu'nun sıcak misafirperverliği
+                    bir araya geliyor.
+                </p>
+
+                <a href="#odalar" class="buton buton-altin">
+                    Odalarımızı Keşfedin
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- Rezervasyon arama -->
+        <section class="rezervasyon-alani">
+
+            <div class="icerik">
+
+                <form id="aramaForm" class="arama-formu">
+
+                    <div class="form-grup">
+                        <label for="girisTarihi">
+                            Giriş Tarihi
+                        </label>
+
+                        <input type="date"
+                               id="girisTarihi"
+                               class="form-alani"
+                               required>
+                    </div>
+
+                    <div class="form-grup">
+                        <label for="cikisTarihi">
+                            Çıkış Tarihi
+                        </label>
+
+                        <input type="date"
+                               id="cikisTarihi"
+                               class="form-alani"
+                               required>
+                    </div>
+
+                    <div class="form-grup">
+                        <label for="kisiSayisi">
+                            Misafir Sayısı
+                        </label>
+
+                        <select id="kisiSayisi"
+                                class="form-alani">
+
+                            <option value="1">1 Kişi</option>
+                            <option value="2" selected>2 Kişi</option>
+                            <option value="3">3 Kişi</option>
+                            <option value="4">4 Kişi</option>
+
+                        </select>
+                    </div>
+
+                    <button type="submit"
+                            class="buton buton-lacivert">
+                        Müsait Oda Ara
+                    </button>
+
+                </form>
+
+                <div id="aramaMesaji" aria-live="polite"></div>
+
+            </div>
+
+        </section>
+
+        <!-- Odalar -->
+        <section class="bolum" id="odalar">
+
+            <div class="icerik">
+
+                <h2 class="bolum-baslik">Odalarımız</h2>
+
+                <div class="altin-cizgi"></div>
+
+                <p class="bolum-aciklama">
+                    Konaklamanız için size en uygun odayı keşfedin.
+                </p>
+
+                <div class="oda-kartlari">
+
+                    <article class="oda-karti">
+
+                        <img src="assets/images/standart.png"
+                             alt="Standart oda"
+                             loading="lazy">
+
+                        <div class="oda-bilgi">
+
+                            <h3>Standart Oda</h3>
+
+                            <p>2 kişilik</p>
+
+                            <p>
+                                Sade ve sıcak tasarımıyla
+                                konforlu bir konaklama.
+                            </p>
+
+                            <button type="button"
+                                    class="buton buton-cerceve oda-sec"
+                                    data-tip-id="1">
+                                Odayı İncele
+                            </button>
+
+                        </div>
+
+                    </article>
+
+                    <article class="oda-karti">
+
+                        <img src="assets/images/deluxe.png"
+                             alt="Deniz manzaralı deluxe oda"
+                             loading="lazy">
+
+                        <div class="oda-bilgi">
+
+                            <h3>Deluxe Oda</h3>
+
+                            <p>3 kişilik</p>
+
+                            <p>
+                                Geniş yaşam alanı ve
+                                eşsiz deniz manzarası.
+                            </p>
+
+                            <button type="button"
+                                    class="buton buton-cerceve oda-sec"
+                                    data-tip-id="2">
+                                Odayı İncele
+                            </button>
+
+                        </div>
+
+                    </article>
+
+                    <article class="oda-karti">
+
+                        <img src="assets/images/suit.png"
+                             alt="Oturma alanlı suit oda"
+                             loading="lazy">
+
+                        <div class="oda-bilgi">
+
+                            <h3>Suit Oda</h3>
+
+                            <p>4 kişilik</p>
+
+                            <p>
+                                Özel oturma alanıyla
+                                geniş ve ferah bir konaklama.
+                            </p>
+
+                            <button type="button"
+                                    class="buton buton-cerceve oda-sec"
+                                    data-tip-id="3">
+                                Odayı İncele
+                            </button>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Hizmetler -->
+        <section class="bolum hizmetler-bolumu" id="hizmetler">
+
+            <div class="icerik">
+
+                <h2 class="bolum-baslik">Hizmetlerimiz</h2>
+
+                <div class="altin-cizgi"></div>
+
+                <p class="bolum-aciklama">
+                    Konaklamanızı daha keyifli hale getiren
+                    ek hizmetlerimiz.
+                </p>
+
+                <div class="hizmet-kartlari">
+
+                    <div class="hizmet-karti">
+                        <h3>Kahvaltı</h3>
+                    </div>
+
+                    <div class="hizmet-karti">
+                        <h3>Spa</h3>
+                    </div>
+
+                    <div class="hizmet-karti">
+                        <h3>Otopark</h3>
+                    </div>
+
+                    <div class="hizmet-karti">
+                        <h3>Oda Servisi</h3>
+                    </div>
+
+                    <div class="hizmet-karti">
+                        <h3>Çamaşır Hizmeti</h3>
+                    </div>
+
+                    <div class="hizmet-karti">
+                        <h3>Havalimanı Transferi</h3>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Hakkımızda -->
+        <section class="bolum" id="hakkimizda">
+
+            <div class="icerik hakkimizda-icerik">
+
+                <div class="hakkimizda-gorsel">
+
+                    <img src="assets/images/otel.png"
+                         alt="Melimare Hotel lobisi"
+                         loading="lazy">
+
+                </div>
+
+                <div class="hakkimizda-yazi">
+
+                    <h2>Hikâyemiz</h2>
+
+                    <div class="altin-cizgi"></div>
+
+                    <p>
+                        Melimare Hotel, Malatya'nın köklü
+                        kültüründen ve Trabzon'un eşsiz
+                        doğasından ilham alır.
+                    </p>
+
+                    <p>
+                        Anadolu'nun sıcaklığını Karadeniz'in
+                        huzuruyla buluşturarak misafirlerimize
+                        unutulmaz bir konaklama deneyimi
+                        sunmayı amaçlıyoruz.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Alt bilgi -->
+    <footer class="alt-bilgi" id="iletisim">
+
+        <div class="icerik">
+
+            <h2>MELİMARE HOTEL</h2>
+
+            <p>İki şehrin hikâyesi, tek bir huzur.</p>
+
+            <p>Trabzon, Türkiye</p>
+
+            <p>info@melimare.example</p>
+
+            <p>
+                &copy; 2026 Melimare Hotel
+            </p>
+
+        </div>
+
+    </footer>
+
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/anasayfa.js"></script>
+
+</body>
+</html>
