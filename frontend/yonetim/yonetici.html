@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MELİMARE HOTEL | Yönetici</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/yonetim.css">
+</head>
+<body>
+
+    <header class="ust-menu">
+        <div class="icerik menu-icerik">
+            <a href="dashboard.html" class="otel-logo">
+                MELİMARE
+                <span>HOTEL</span>
+            </a>
+            <nav>
+                <ul class="menu-linkleri">
+                    <li><a href="dashboard.html">Panel</a></li>
+                    <li><a href="yonetici.html" class="aktif-link" aria-current="page">Yönetim</a></li>
+                </ul>
+            </nav>
+            <div class="kullanici-alani">
+                <span id="kullaniciEposta"></span>
+                <button type="button" id="cikisDugmesi" class="btn-kucuk ana">Çıkış Yap</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="panel-icerik">
+
+        <h1>Yönetici Paneli</h1>
+        <p id="mesaj" class="mesaj" role="status"></p>
+
+        <section>
+            <h2>Aylık rapor</h2>
+            <div class="hizmet-form">
+                <input type="number" id="raporYil" value="2026" min="2020" max="2100">
+                <input type="number" id="raporAy" value="11" min="1" max="12">
+                <button type="button" id="raporDugme" class="btn-kucuk ana">Raporu getir</button>
+            </div>
+            <table>
+                <thead id="raporBaslik"></thead>
+                <tbody id="raporGovde"></tbody>
+            </table>
+        </section>
+
+        <section>
+            <h2>Personel</h2>
+            <table>
+                <thead id="personelBaslik"></thead>
+                <tbody id="personelGovde"></tbody>
+            </table>
+        </section>
+
+        <section>
+            <h2>Ek hizmetler</h2>
+            <table>
+                <thead id="hizmetBaslik"></thead>
+                <tbody id="hizmetGovde"></tbody>
+            </table>
+        </section>
+
+    </main>
+
+    <script src="../js/api.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/yonetici.js"></script>
+</body>
+</html>

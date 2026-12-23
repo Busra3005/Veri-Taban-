@@ -298,6 +298,9 @@ document.getElementById("hizmetEkleDugme").addEventListener("click", function ()
         });
     }, "Hizmet konaklamaya eklendi.");
 });
+    if (rolGetir() === "yonetici") {
+        document.getElementById("yoneticiLink").style.display = "";
+    }
 function tumunuYukle() {
     return Promise.all([
         hareketleriYukle().catch(function (h) { mesajGoster(h.message, false); }),
