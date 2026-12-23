@@ -11,22 +11,36 @@ import java.util.Optional;
 
 public interface RezervasyonRepository extends JpaRepository<Rezervasyon, Integer> {
     List<Rezervasyon> findByMisafirId(Integer misafirId);
+
     @Query(value = """
-    SELECT EXISTS (
-        SELECT 1
-        FROM konaklama
-        WHERE rezervasyon_id = :rezervasyonId
-    )
-    """, nativeQuery = true)
-boolean konaklamaVarMi(
-        @Param("rezervasyonId") Integer rezervasyonId
-);
-@Lock(LockModeType.PESSIMISTIC_WRITE)
-@Query("""
-    SELECT r FROM Rezervasyon r
-    WHERE r.rezervasyonId = :id
-    """)
-Optional<Rezervasyon> kilitleyerekBul(
-        @Param("id") Integer id
-);
+        SELECT EXISTS (
+            SELECT 1
+            FROM konaklama
+            WHERE rezervasyon_id = :rezervasyonId
+        )
+        """, nativeQuery = true)
+    boolean konaklamaVarMi(
+            @Param("rezervasyonId") Integer rezervasyonId
+    );
+
+    @Lock(LockModeType.PESSIMISTIC_WRITE)
+    @Query("""
+        SELECT r FROM Rezervasyon r
+        WHERE r.rezervasyonId = :id
+        """)
+    Optional<Rezervasyon> kilitleyerekBul(
+            @Param("id") Integer id
+    );
+
+    // Konaklamasi baslamis rezervasyonlari toplu getir
+    @Query(value = """
+        SELECT k.rezervasyon_id
+        FROM konaklama k
+        JOIN rezervasyon r
+            ON r.rezervasyon_id = k.rezervasyon_id
+        WHERE r.misafir_id = :misafirId
+        """, nativeQuery = true)
+    List<Integer> konaklamaBaslayanRezervasyonlar(
+            @Param("misafirId") Integer misafirId
+    );
 }

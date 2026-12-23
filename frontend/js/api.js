@@ -1,4 +1,9 @@
-const API_BASE = "http://localhost:8080/api";
+// API adresini calisma ortamina gore belirle
+const API_BASE =
+    location.port === "5500" &&
+    ["localhost", "127.0.0.1"].includes(location.hostname)
+        ? "http://localhost:8080/api"
+        : "/api";
 
 // Oturum bilgilerini kaydet
 function oturumKaydet(veri) {

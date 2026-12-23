@@ -134,8 +134,9 @@ function rezervasyonSatiriOlustur(rezervasyon) {
     const islemHucre = document.createElement("td");
 
     if (
-        rezervasyon.durum === "beklemede" ||
-        rezervasyon.durum === "onayli"
+        (rezervasyon.durum === "beklemede" ||
+         rezervasyon.durum === "onayli") &&
+        rezervasyon.konaklamaBasladi === false
     ) {
 
         const iptalButonu =
@@ -168,10 +169,9 @@ function rezervasyonSatiriOlustur(rezervasyon) {
         islemHucre.appendChild(bilgi);
     }
 
+    satir.appendChild(islemHucre);
 
-   satir.appendChild(islemHucre);
-
-mobilKartEtiketleriniEkle(satir);
+    mobilKartEtiketleriniEkle(satir);
 
     return satir;
 }

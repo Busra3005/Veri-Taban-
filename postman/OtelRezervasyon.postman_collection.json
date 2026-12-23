@@ -41,7 +41,7 @@
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"eposta\": \"mehmet.yildiz@example.com\",\n    \"sifre\": \"{{vault:yoneticiSifre}}\"\n}",
+							"raw": "{\n    \"eposta\": \"yonetici@otel.com\",\n    \"sifre\": \"{{vault:yoneticiSifre}}\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -92,7 +92,7 @@
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"eposta\": \"ayse.demir@example.com\",\n    \"sifre\": \"{{vault:resepsiyonSifre}}\"\n}",
+							"raw": "{\n    \"eposta\": \"resepsiyon@otel.com\",\n    \"sifre\": \"{{vault:resepsiyonSifre}}\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -143,7 +143,7 @@
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"eposta\": \"misafir38@ornek.com\",\n    \"sifre\": \"{{vault:misafirSifre}}\"\n}",
+							"raw": "{\n    \"eposta\": \"misafir1@ornek.com\",\n    \"sifre\": \"{{vault:misafirSifre}}\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"

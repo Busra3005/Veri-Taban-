@@ -3,8 +3,7 @@ package com.otel.yonetim.entity;
 import jakarta.persistence.*;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
-import org.springframework.data.jpa.repository.Query;
-import org.springframework.data.repository.query.Param;
+
 
 @Entity
 @Table(name = "rezervasyon")
@@ -35,6 +34,10 @@ public class Rezervasyon {
 
     @Column(name = "olusturma_tarihi", insertable = false, updatable = false)
     private LocalDateTime olusturmaTarihi;
+    // Veritabaninda sutun olusturmaz.
+    // Misafir rezervasyon listesinde kullanilir.
+    @Transient
+    private Boolean konaklamaBasladi;
 
     public Integer getRezervasyonId() { return rezervasyonId; }
     public void setRezervasyonId(Integer rezervasyonId) { this.rezervasyonId = rezervasyonId; }
@@ -58,4 +61,11 @@ public class Rezervasyon {
     public void setDurum(String durum) { this.durum = durum; }
 
     public LocalDateTime getOlusturmaTarihi() { return olusturmaTarihi; }
+    public Boolean getKonaklamaBasladi() {
+        return konaklamaBasladi;
+    }
+
+    public void setKonaklamaBasladi(Boolean konaklamaBasladi) {
+        this.konaklamaBasladi = konaklamaBasladi;
+    }
 }
