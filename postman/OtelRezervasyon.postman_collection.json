@@ -41,7 +41,7 @@
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"eposta\": \"yonetici@otel.com\",\n    \"sifre\": \"{{vault:yoneticiSifre}}\"\n}",
+							"raw": "{\n    \"eposta\": \"yonetici@otel.com\",\n    \"sifre\": \"Yonetici123\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -92,7 +92,7 @@
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"eposta\": \"resepsiyon@otel.com\",\n    \"sifre\": \"{{vault:resepsiyonSifre}}\"\n}",
+							"raw": "{\n    \"eposta\": \"resepsiyon@otel.com\",\n    \"sifre\": \"Resepsiyon123\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -143,7 +143,7 @@
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"eposta\": \"misafir1@ornek.com\",\n    \"sifre\": \"{{vault:misafirSifre}}\"\n}",
+							"raw": "{\n    \"eposta\": \"misafir1@ornek.com\",\n    \"sifre\": \"Misafir123\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -212,7 +212,7 @@
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"ad\": \"Deniz\",\n    \"soyad\": \"Test\",\n    \"kimlikNo\": \"{{testKimlik}}\",\n    \"eposta\": \"{{testEposta}}\",\n    \"sifre\": \"{{vault:kayitSifre}}\"\n}",
+							"raw": "{\n    \"ad\": \"Deniz\",\n    \"soyad\": \"Test\",\n    \"kimlikNo\": \"{{testKimlik}}\",\n    \"eposta\": \"{{testEposta}}\",\n    \"sifre\": \"Kayit12345\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -257,7 +257,7 @@
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"ad\": \"Deniz\",\n    \"soyad\": \"Test\",\n    \"kimlikNo\": \"K{{testKimlik}}\",\n    \"eposta\": \"{{testEposta}}\",\n    \"sifre\": \"{{vault:kayitSifre}}\"\n}",
+							"raw": "{\n    \"ad\": \"Deniz\",\n    \"soyad\": \"Test\",\n    \"kimlikNo\": \"K{{testKimlik}}\",\n    \"eposta\": \"{{testEposta}}\",\n    \"sifre\": \"Kayit12345\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
