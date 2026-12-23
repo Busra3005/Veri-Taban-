@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MELİMARE HOTEL | Yönetim Paneli</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/yonetim.css">
+</head>
+<body>
+
+    <header class="ust-menu">
+        <div class="icerik menu-icerik">
+            <a href="dashboard.html" class="otel-logo">
+                MELİMARE
+                <span>HOTEL</span>
+            </a>
+            <nav>
+                <ul class="menu-linkleri">
+                    <li><a href="dashboard.html" class="aktif-link" aria-current="page">Panel</a></li>
+                </ul>
+            </nav>
+            <div class="kullanici-alani">
+                <span id="kullaniciEposta"></span>
+                <button type="button" id="cikisDugmesi" class="btn-kucuk ana">Çıkış Yap</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="panel-icerik">
+
+        <h1>Resepsiyon Paneli</h1>
+        <p id="mesaj" class="mesaj" role="status"></p>
+
+        <section>
+            <h2>Bugünün girişleri</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Rez. No</th><th>Misafir</th><th>Telefon</th><th>Oda</th>
+                        <th>Giriş</th><th>Çıkış</th><th>Kişi</th><th>İşlem</th>
+                    </tr>
+                </thead>
+                <tbody id="girisGovde"></tbody>
+            </table>
+        </section>
+
+        <section>
+            <h2>Bugünün çıkışları</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Rez. No</th><th>Misafir</th><th>Telefon</th><th>Oda</th>
+                        <th>Giriş</th><th>Çıkış</th><th>Kişi</th>
+                    </tr>
+                </thead>
+                <tbody id="cikisGovde"></tbody>
+            </table>
+        </section>
+
+        <section>
+            <h2>Aktif konaklamalar</h2>
+            <table>
+                <thead id="aktifBaslik"></thead>
+                <tbody id="aktifGovde"></tbody>
+            </table>
+        </section>
+        <section>
+            <h2>Oda durumları</h2>
+            <table>
+                <thead>
+                    <tr><th>Oda</th><th>Kat</th><th>Tip</th><th>Durum</th><th>Son temizlik</th></tr>
+                </thead>
+                <tbody id="odaGovde"></tbody>
+            </table>
+        </section>
+    </main>
+
+    <script src="../js/api.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/dashboard.js"></script>
+</body>

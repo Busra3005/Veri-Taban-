@@ -1,0 +1,228 @@
+const mesajKutusu = document.getElementById("mesaj");
+
+function mesajGoster(metin, basarili) {
+    mesajKutusu.textContent = metin;
+    mesajKutusu.className = basarili ? "mesaj mesaj-basarili" : "mesaj mesaj-hata";
+}
+
+function al(satir, ...adlar) {
+    for (const ad of adlar) {
+        if (satir[ad] !== undefined && satir[ad] !== null) {
+            return satir[ad];
+        }
+    }
+    return "";
+}
+
+function tarihYaz(deger) {
+    if (!deger) {
+        return "";
+    }
+    if (typeof deger === "number") {
+        return new Date(deger).toLocaleDateString("tr-TR");
+    }
+    return String(deger).substring(0, 10).split("-").reverse().join(".");
+}
+
+function para(deger) {
+    return Number(deger).toLocaleString("tr-TR", { minimumFractionDigits: 2 }) + " TL";
+}
+
+function hucre(tr, metin) {
+    const td = document.createElement("td");
+    td.textContent = metin;
+    tr.appendChild(td);
+    return td;
+}
+
+function dugme(metin, sinif, tiklama) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "btn-kucuk " + sinif;
+    b.textContent = metin;
+    b.addEventListener("click", tiklama);
+    return b;
+}
+
+function tabloDoldur(govdeId, satirlar, sutunSayisi, satirOlustur) {
+    const govde = document.getElementById(govdeId);
+    govde.replaceChildren();
+
+    if (satirlar.length === 0) {
+        const tr = document.createElement("tr");
+        const td = document.createElement("td");
+        td.colSpan = sutunSayisi;
+        td.className = "bos-mesaj";
+        td.textContent = "Kayıt yok.";
+        tr.appendChild(td);
+        govde.appendChild(tr);
+        return;
+    }
+
+    satirlar.forEach(function (x) {
+        const tr = document.createElement("tr");
+        satirOlustur(x, tr);
+        govde.appendChild(tr);
+    });
+}
+
+async function islemYap(istek, basariMesaji) {
+    try {
+        const cevap = await istek();
+        mesajGoster((cevap && cevap.mesaj) || basariMesaji, true);
+    } catch (hata) {
+        mesajGoster(hata.message, false);
+    }
+    await tumunuYukle();
+}
+
+async function tutarGoster(id) {
+    try {
+        const t = await apiIstek("/konaklamalar/" + id + "/tutar");
+        mesajGoster(
+            "Konaklama: " + para(al(t, "konaklama_tutari", "konaklamaTutari")) +
+            " + Hizmet: " + para(al(t, "hizmet_tutari", "hizmetTutari")) +
+            " = Toplam: " + para(al(t, "toplam_tutar", "toplamTutar")),
+            true
+        );
+    } catch (hata) {
+        mesajGoster(hata.message, false);
+    }
+}
+
+async function hareketleriYukle() {
+    const liste = await apiIstek("/view/bugun-hareketler");
+
+    const girisler = liste.filter(function (x) {
+        return al(x, "islem_turu", "islemTuru") === "giris";
+    });
+    const cikislar = liste.filter(function (x) {
+        return al(x, "islem_turu", "islemTuru") === "cikis";
+    });
+
+    function ortakSutunlar(x, tr) {
+        hucre(tr, al(x, "rezervasyon_id", "rezervasyonId"));
+        hucre(tr, al(x, "ad") + " " + al(x, "soyad"));
+        hucre(tr, al(x, "telefon"));
+        hucre(tr, al(x, "oda_no", "odaNo"));
+        hucre(tr, tarihYaz(al(x, "giris_tarihi", "girisTarihi")));
+        hucre(tr, tarihYaz(al(x, "cikis_tarihi", "cikisTarihi")));
+        hucre(tr, al(x, "kisi_sayisi", "kisiSayisi"));
+    }
+
+    tabloDoldur("girisGovde", girisler, 8, function (x, tr) {
+        ortakSutunlar(x, tr);
+        const id = al(x, "rezervasyon_id", "rezervasyonId");
+        const islem = document.createElement("td");
+        islem.className = "islem-hucre";
+        islem.appendChild(dugme("Onayla", "ikincil", function () {
+            islemYap(function () {
+                return apiIstek("/rezervasyonlar/" + id + "/onayla", "PUT");
+            }, "Rezervasyon onaylandı.");
+        }));
+        islem.appendChild(dugme("Check-in", "ana", function () {
+            islemYap(function () {
+                return apiIstek("/rezervasyonlar/" + id + "/checkin", "POST");
+            }, "Check-in tamamlandı.");
+        }));
+        tr.appendChild(islem);
+    });
+
+    tabloDoldur("cikisGovde", cikislar, 7, ortakSutunlar);
+}
+
+async function aktifleriYukle() {
+    const liste = await apiIstek("/konaklamalar/aktif");
+    const baslik = document.getElementById("aktifBaslik");
+    const govde = document.getElementById("aktifGovde");
+    baslik.replaceChildren();
+    govde.replaceChildren();
+
+    if (liste.length === 0) {
+        const tr = document.createElement("tr");
+        const td = document.createElement("td");
+        td.className = "bos-mesaj";
+        td.textContent = "Aktif konaklama yok.";
+        tr.appendChild(td);
+        govde.appendChild(tr);
+        return;
+    }
+
+    const sutunlar = Object.keys(liste[0]);
+    const baslikSatiri = document.createElement("tr");
+    sutunlar.forEach(function (s) {
+        const th = document.createElement("th");
+        th.textContent = s.replace(/_/g, " ");
+        baslikSatiri.appendChild(th);
+    });
+    const islemBaslik = document.createElement("th");
+    islemBaslik.textContent = "İşlem";
+    baslikSatiri.appendChild(islemBaslik);
+    baslik.appendChild(baslikSatiri);
+
+    liste.forEach(function (x) {
+        const tr = document.createElement("tr");
+        sutunlar.forEach(function (s) {
+            const deger = x[s];
+            const tarihMi = /(tarih|giris|cikis)/i.test(s) && typeof deger === "string";
+            hucre(tr, tarihMi ? tarihYaz(deger) : (deger === null ? "" : deger));
+        });
+
+        const id = al(x, "konaklama_id", "konaklamaId", "id");
+        const islem = document.createElement("td");
+        islem.className = "islem-hucre";
+
+        const secim = document.createElement("select");
+        ["nakit", "kart"].forEach(function (tur) {
+            const o = document.createElement("option");
+            o.value = tur;
+            o.textContent = tur === "nakit" ? "Nakit" : "Kart";
+            secim.appendChild(o);
+        });
+        islem.appendChild(secim);
+
+        islem.appendChild(dugme("Tutar", "ikincil", function () {
+            tutarGoster(id);
+        }));
+        islem.appendChild(dugme("Check-out", "ana", function () {
+            if (!confirm("Check-out yapılsın ve ödeme alınsın mı?")) {
+                return;
+            }
+            islemYap(function () {
+                return apiIstek(
+                    "/konaklamalar/" + id + "/checkout?odemeTuru=" + secim.value,
+                    "POST"
+                );
+            }, "Check-out tamamlandı.");
+        }));
+        tr.appendChild(islem);
+        govde.appendChild(tr);
+    });
+}
+async function odalariYukle() {
+    const liste = await apiIstek("/view/oda-temizlik");
+    liste.sort(function (a, b) {
+        return String(al(a, "oda_no", "odaNo")).localeCompare(String(al(b, "oda_no", "odaNo")));
+    });
+    tabloDoldur("odaGovde", liste, 5, function (x, tr) {
+        hucre(tr, al(x, "oda_no", "odaNo"));
+        hucre(tr, al(x, "kat"));
+        hucre(tr, al(x, "tip_adi", "tipAdi"));
+        hucre(tr, al(x, "durum"));
+        hucre(tr, tarihYaz(al(x, "son_temizlik_tarihi", "sonTemizlikTarihi")));
+    });
+}
+function tumunuYukle() {
+    return Promise.all([
+        hareketleriYukle().catch(function (h) { mesajGoster(h.message, false); }),
+        aktifleriYukle().catch(function (h) { mesajGoster(h.message, false); }),
+        odalariYukle().catch(function (h) { mesajGoster(h.message, false); })
+    ]);
+}
+
+if (yetkiKontrol(["resepsiyon", "yonetici"])) {
+    document.getElementById("kullaniciEposta").textContent =
+        epostaGetir() + " (" + rolGetir() + ")";
+    document.getElementById("cikisDugmesi").addEventListener("click", cikisYap);
+    tumunuYukle();
+}

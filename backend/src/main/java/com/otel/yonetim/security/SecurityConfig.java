@@ -1,5 +1,9 @@
 package com.otel.yonetim.security;
 
+import java.time.LocalDateTime;
+import java.util.List;
+import java.util.Map;
+
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
@@ -14,10 +18,8 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
+
 import com.fasterxml.jackson.databind.ObjectMapper;
-import java.util.Map;
-import java.time.LocalDateTime;
-import java.util.List;
 
 @Configuration
 @EnableWebSecurity
@@ -97,6 +99,11 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
                         .requestMatchers("/api/auth/**").permitAll()
                         .requestMatchers("/error").permitAll()
+                        .requestMatchers(
+        "/", "/index.html", "/login.html", "/register.html",
+        "/css/**", "/js/**", "/assets/**", "/misafir/**",
+        "/personel/**", "/yonetim/**", "/favicon.ico"
+).permitAll()
                         .requestMatchers("/api/raporlar/**").hasAuthority("ROLE_YONETICI")
                         .requestMatchers(HttpMethod.POST, "/api/rezervasyonlar/*/checkin").hasAnyAuthority("ROLE_RESEPSIYON", "ROLE_YONETICI")
 
