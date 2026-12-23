@@ -199,24 +199,75 @@ async function aktifleriYukle() {
         govde.appendChild(tr);
     });
 }
+async function odaIdBul(x) {
+    const dogrudan = al(x, "oda_id", "odaId", "id");
+    if (dogrudan) {
+        return dogrudan;
+    }
+    const odalar = await apiIstek("/odalar");
+    const bulunan = odalar.find(function (o) {
+        return String(al(o, "odaNo", "oda_no")) === String(al(x, "oda_no", "odaNo"));
+    });
+    if (!bulunan) {
+        throw new Error("Oda id bulunamadı.");
+    }
+    return al(bulunan, "id", "odaId", "oda_id");
+}
+
 async function odalariYukle() {
     const liste = await apiIstek("/view/oda-temizlik");
     liste.sort(function (a, b) {
         return String(al(a, "oda_no", "odaNo")).localeCompare(String(al(b, "oda_no", "odaNo")));
     });
-    tabloDoldur("odaGovde", liste, 5, function (x, tr) {
+    tabloDoldur("odaGovde", liste, 6, function (x, tr) {
         hucre(tr, al(x, "oda_no", "odaNo"));
         hucre(tr, al(x, "kat"));
         hucre(tr, al(x, "tip_adi", "tipAdi"));
         hucre(tr, al(x, "durum"));
         hucre(tr, tarihYaz(al(x, "son_temizlik_tarihi", "sonTemizlikTarihi")));
+        const islem = document.createElement("td");
+        if (al(x, "durum") === "temizlikte") {
+            const secim = document.createElement("select");
+            [["5", "Fatma Çelik"], ["6", "Hasan Öztürk"], ["7", "Selin Aydın"]].forEach(function (p) {
+                const o = document.createElement("option");
+                o.value = p[0];
+                o.textContent = p[1];
+                secim.appendChild(o);
+            });
+            islem.appendChild(secim);
+            islem.appendChild(dugme("Temizlik ata", "ana", function () {
+                islemYap(async function () {
+                    const odaId = await odaIdBul(x);
+                    return apiIstek("/temizlik", "POST", { odaId: odaId, personelId: Number(secim.value) });
+                }, "Temizlik kat görevlisine atandı.");
+            }));
+        }
+        tr.appendChild(islem);
+    });
+}
+async function temizlikleriYukle() {
+    const liste = await apiIstek("/temizlik/bekleyen");
+    tabloDoldur("temizlikGovde", liste, 5, function (x, tr) {
+        const id = al(x, "id", "temizlikId", "temizlik_id");
+        hucre(tr, id);
+        hucre(tr, al(x, "odaId", "oda_id"));
+        hucre(tr, al(x, "personelId", "personel_id"));
+        hucre(tr, tarihYaz(al(x, "tarih")));
+        const islem = document.createElement("td");
+        islem.appendChild(dugme("Tamamla", "ana", function () {
+            islemYap(function () {
+                return apiIstek("/temizlik/" + id + "/tamamla", "PUT");
+            }, "Temizlik tamamlandı, oda boş.");
+        }));
+        tr.appendChild(islem);
     });
 }
 function tumunuYukle() {
     return Promise.all([
         hareketleriYukle().catch(function (h) { mesajGoster(h.message, false); }),
         aktifleriYukle().catch(function (h) { mesajGoster(h.message, false); }),
-        odalariYukle().catch(function (h) { mesajGoster(h.message, false); })
+        odalariYukle().catch(function (h) { mesajGoster(h.message, false); }),
+        temizlikleriYukle().catch(function (h) { mesajGoster(h.message, false); })
     ]);
 }
 
