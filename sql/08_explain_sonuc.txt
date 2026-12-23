@@ -1,0 +1,74 @@
+DROP TABLE
+CREATE TABLE
+INSERT 0 500000
+ANALYZE
+===== 1) INDEKSSIZ: misafire gore arama =====
+                                                       QUERY PLAN                                                        
+-------------------------------------------------------------------------------------------------------------------------
+ Gather  (cost=1000.00..7283.67 rows=25 width=31) (actual time=0.911..10.076 rows=27.00 loops=1)
+   Workers Planned: 2
+   Workers Launched: 2
+   Buffers: shared hit=3677
+   ->  Parallel Seq Scan on rez_test  (cost=0.00..6281.17 rows=10 width=31) (actual time=0.479..5.858 rows=9.00 loops=3)
+         Filter: (misafir_id = 777)
+         Rows Removed by Filter: 166658
+         Buffers: shared hit=3677
+ Planning:
+   Buffers: shared hit=25
+ Planning Time: 0.061 ms
+ Execution Time: 10.089 ms
+(12 rows)
+
+===== 2) INDEKSSIZ: oda ve tarih araligi =====
+                                                         QUERY PLAN                                                         
+----------------------------------------------------------------------------------------------------------------------------
+ Gather  (cost=1000.00..8404.13 rows=813 width=31) (actual time=0.127..12.219 rows=807.00 loops=1)
+   Workers Planned: 2
+   Workers Launched: 2
+   Buffers: shared hit=3677
+   ->  Parallel Seq Scan on rez_test  (cost=0.00..7322.83 rows=339 width=31) (actual time=0.062..8.265 rows=269.00 loops=3)
+         Filter: ((giris_tarihi >= '2026-01-01'::date) AND (giris_tarihi <= '2026-01-31'::date) AND (oda_id = 5))
+         Rows Removed by Filter: 166398
+         Buffers: shared hit=3677
+ Planning:
+   Buffers: shared hit=6
+ Planning Time: 0.054 ms
+ Execution Time: 12.249 ms
+(12 rows)
+
+CREATE INDEX
+CREATE INDEX
+ANALYZE
+===== 3) INDEKSLI: misafire gore arama =====
+                                                            QUERY PLAN                                                            
+----------------------------------------------------------------------------------------------------------------------------------
+ Bitmap Heap Scan on rez_test  (cost=4.62..98.74 rows=25 width=31) (actual time=0.023..0.041 rows=27.00 loops=1)
+   Recheck Cond: (misafir_id = 777)
+   Heap Blocks: exact=27
+   Buffers: shared hit=27 read=3
+   ->  Bitmap Index Scan on idx_rez_test_misafir  (cost=0.00..4.61 rows=25 width=0) (actual time=0.017..0.017 rows=27.00 loops=1)
+         Index Cond: (misafir_id = 777)
+         Index Searches: 1
+         Buffers: shared read=3
+ Planning:
+   Buffers: shared hit=26 read=2
+ Planning Time: 0.095 ms
+ Execution Time: 0.051 ms
+(12 rows)
+
+===== 4) INDEKSLI: oda ve tarih araligi =====
+                                                              QUERY PLAN                                                               
+---------------------------------------------------------------------------------------------------------------------------------------
+ Bitmap Heap Scan on rez_test  (cost=19.25..2041.45 rows=849 width=31) (actual time=0.130..0.504 rows=807.00 loops=1)
+   Recheck Cond: ((oda_id = 5) AND (giris_tarihi >= '2026-01-01'::date) AND (giris_tarihi <= '2026-01-31'::date))
+   Heap Blocks: exact=732
+   Buffers: shared hit=732 read=4
+   ->  Bitmap Index Scan on idx_rez_test_oda_tarih  (cost=0.00..19.04 rows=849 width=0) (actual time=0.070..0.070 rows=807.00 loops=1)
+         Index Cond: ((oda_id = 5) AND (giris_tarihi >= '2026-01-01'::date) AND (giris_tarihi <= '2026-01-31'::date))
+         Index Searches: 1
+         Buffers: shared read=4
+ Planning Time: 0.035 ms
+ Execution Time: 0.529 ms
+(10 rows)
+
+DROP TABLE
