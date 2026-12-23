@@ -261,13 +261,50 @@ async function temizlikleriYukle() {
         }));
         tr.appendChild(islem);
     });
+}async function hizmetFormunuYukle() {
+    const aktifler = await apiIstek("/konaklamalar/aktif");
+    const hizmetler = await apiIstek("/ek-hizmetler");
+    const ks = document.getElementById("hizmetKonaklama");
+    const hs = document.getElementById("hizmetSecim");
+    ks.innerHTML = "";
+    hs.innerHTML = "";
+    aktifler.forEach(function (k) {
+        const o = document.createElement("option");
+        o.value = al(k, "konaklama_id", "konaklamaId", "id");
+        o.textContent = "Oda " + al(k, "oda_no", "odaNo") + " - " + al(k, "ad") + " " + al(k, "soyad") + " (konaklama " + o.value + ")";
+        ks.appendChild(o);
+    });
+    hizmetler.forEach(function (h) {
+        const o = document.createElement("option");
+        o.value = al(h, "id", "hizmetId", "hizmet_id");
+        const ad = al(h, "hizmetAdi", "hizmet_adi", "ad", "adi");
+        const fiyat = al(h, "birimFiyat", "birim_fiyat", "fiyat");
+        o.textContent = (ad || ("Hizmet " + o.value)) + (fiyat ? " - " + fiyat + " TL" : "");
+        hs.appendChild(o);
+    });
 }
+
+document.getElementById("hizmetEkleDugme").addEventListener("click", function () {
+    islemYap(function () {
+        const ks = document.getElementById("hizmetKonaklama");
+        const hs = document.getElementById("hizmetSecim");
+        const adet = document.getElementById("hizmetAdet");
+        if (!ks.value) {
+            throw new Error("Aktif konaklama yok.");
+        }
+        return apiIstek("/konaklamalar/" + ks.value + "/hizmetler", "POST", {
+            hizmetId: Number(hs.value),
+            adet: Number(adet.value)
+        });
+    }, "Hizmet konaklamaya eklendi.");
+});
 function tumunuYukle() {
     return Promise.all([
         hareketleriYukle().catch(function (h) { mesajGoster(h.message, false); }),
         aktifleriYukle().catch(function (h) { mesajGoster(h.message, false); }),
         odalariYukle().catch(function (h) { mesajGoster(h.message, false); }),
-        temizlikleriYukle().catch(function (h) { mesajGoster(h.message, false); })
+        temizlikleriYukle().catch(function (h) { mesajGoster(h.message, false); }),
+        hizmetFormunuYukle().catch(function (h) { mesajGoster(h.message, false); })
     ]);
 }
 
