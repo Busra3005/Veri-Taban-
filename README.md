@@ -35,7 +35,7 @@ Proje ana klasöründe:
 
 ```bash
 export PGPASSWORD='BURAYA_SIFRE_YAZ'
-for f in sql/0[1-7]_*.sql; do psql -h localhost -U otel_user -d otel -f "$f"; done
+for f in sql/0[1-79]_*.sql; do psql -h localhost -U otel_user -d otel -f "$f"; done
 ```
 
 Sıra: `01_tablolar`, `02_triggerlar`, `03_prosedurler`, `04_viewlar`, `05_checkout_indeksler`, `06_ornek_veri`, `07_duzeltmeler`.
