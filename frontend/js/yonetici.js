@@ -47,21 +47,9 @@ async function raporYukle() {
     genelTablo("raporBaslik", "raporGovde", veri);
 }
 
-async function personelYukle() {
-    const liste = await apiIstek("/personeller");
-    genelTablo("personelBaslik", "personelGovde", liste);
-}
-
-async function hizmetYukle() {
-    const liste = await apiIstek("/ek-hizmetler");
-    genelTablo("hizmetBaslik", "hizmetGovde", liste);
-}
-
 function hepsiniYukle() {
     return Promise.all([
         raporYukle().catch(function (h) { mesajGoster(h.message, false); }),
-        personelYukle().catch(function (h) { mesajGoster(h.message, false); }),
-        hizmetYukle().catch(function (h) { mesajGoster(h.message, false); })
     ]);
 }
 
