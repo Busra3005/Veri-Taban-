@@ -6,6 +6,8 @@ Melimare Hotel, misafirin oda aramasından resepsiyonun ödeme almasına ve odan
 
 **13 tablo · 5 saklı prosedür · 4 tetikleyici · 2 görünüm · 3 kullanıcı rolü**
 
+**Tanıtım videosu:** [YouTube üzerinde izle](https://youtu.be/1UyUTGlKV60)
+
 [Kurulum](#kurulum) · [Test hesapları](#test-hesapları) · [Mimari](#mimari) · [Veritabanı](#veritabanı) · [REST API](#rest-api) · [Testler](#testler) · [Performans](#performans) · [Ekip](#ekip)
 
 ## Kurulum
